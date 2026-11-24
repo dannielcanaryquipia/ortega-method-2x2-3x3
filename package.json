@@ -1,0 +1,36 @@
+{
+  "name": "corners-first",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "verify": "node scripts/verify.mjs",
+    "verify:solve": "node scripts/solve-check.mjs 200",
+    "verify:ui": "node scripts/ui-check.mjs",
+    "gen:f2l": "node --max-old-space-size=4096 scripts/gen-f2l.mjs",
+    "verify:ortega": "node scripts/verify-ortega.mjs"
+  },
+  "dependencies": {
+    "@astryxdesign/cli": "0.7.18-canary.gfca8508",
+    "@astryxdesign/core": "0.7.18-canary.gfca8508",
+    "@astryxdesign/theme-neutral": "0.7.18-canary.gfca8508",
+    "@phosphor-icons/react": "^2.1.10",
+    "@stylexjs/stylex": "0.19.2",
+    "cubing": "^0.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.6"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "oxlint": "^1.90.0",
+    "playwright-core": "^1.65.1",
+    "vite": "^8.3.6"
+  }
+}
