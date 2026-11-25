@@ -3,8 +3,9 @@ import { chromium } from "playwright-core";
 
 const base = process.argv[2] || "http://localhost:5179";
 const routes = [
-  "/", "/notation", "/cross", "/f2l", "/advanced-f2l", "/oll", "/pll",
-  "/solve", "/timer", "/search", "/case/oll-1", "/case/f2l-1",
+  "/", "/notation", "/ortega/first-face", "/ortega/oll", "/ortega/pbl",
+  "/cf/corners", "/cf/ud-edges", "/cf/eo", "/cf/middle",
+  "/trainer", "/timer", "/search", "/case/ortega-oll-sune", "/settings",
 ];
 const widths = [320, 360, 390, 480, 768, 1024, 1280, 1440, 1920];
 

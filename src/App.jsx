@@ -13,13 +13,13 @@ import BootLoader from "./components/BootLoader.jsx";
 import { useThemeMode } from "./lib/themeMode.js";
 import Home from "./pages/Home.jsx";
 import Notation from "./pages/Notation.jsx";
-import Cross from "./pages/Cross.jsx";
 import AlgSet from "./pages/AlgSet.jsx";
 import Search from "./pages/Search.jsx";
 import CasePage from "./pages/CasePage.jsx";
-import Solve from "./pages/Solve.jsx";
 import CubeTimer from "./pages/CubeTimer.jsx";
 import Settings from "./pages/Settings.jsx";
+import Lesson from "./pages/Lesson.jsx";
+import Trainer from "./pages/Trainer.jsx";
 
 function SearchBox() {
   const nav = useNavigate();
@@ -56,12 +56,23 @@ function Shell() {
     document.body.style.overflow = navOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [navOpen]);
-  const steps = [
-    { path: "/notation", title: "Notation", sub: "Moves & finger tricks" },
-    { path: "/cross", title: "Cross", sub: "Build the white cross" },
-    ...SETS.map((s) => ({ path: s.path, title: s.title, sub: s.subtitle })),
-    { path: "/solve", title: "Solve", sub: "Paint & solve a cube" },
-    { path: "/timer", title: "Timer", sub: "Time your solves" },
+  const groups = [
+    { label: "2x2 Ortega", steps: [
+      { path: "/notation", title: "Notation", sub: "Moves & finger tricks" },
+      { path: "/ortega/first-face", title: "First face", sub: "Make the white face" },
+      { path: "/ortega/oll", title: "Ortega OLL", sub: "Orient the top" },
+      { path: "/ortega/pbl", title: "Ortega PBL", sub: "Permute both layers" },
+    ]},
+    { label: "3x3 Corners-First", steps: [
+      { path: "/cf/corners", title: "Corners", sub: "Ortega on a 3x3" },
+      { path: "/cf/ud-edges", title: "U/D edges", sub: "White and yellow edges" },
+      { path: "/cf/eo", title: "Edge orientation", sub: "Spot flipped edges" },
+      { path: "/cf/middle", title: "Middle slices", sub: "Pattern recognition + H moves" },
+    ]},
+    { label: "Practice", steps: [
+      { path: "/trainer", title: "Trainer", sub: "Random case drills" },
+      { path: "/timer", title: "Timer", sub: "2x2 and 3x3" },
+    ]},
   ];
   return (
     <VStack className="shell">
@@ -69,18 +80,23 @@ function Shell() {
         <HStack className="side__top">
           <NavLink to="/" className="brand" end>
             <img src="favicon.svg" alt="" width="28" height="28" />
-            <Text as="span">Layer by Layer</Text>
+            <Text as="span">Corners First</Text>
           </NavLink>
           <button className="side__close" onClick={() => setNavOpen(false)} aria-label="Close menu">
             <Icon icon={X} size="sm" aria-hidden="true" />
           </button>
         </HStack>
         <nav className="path" aria-label="Learning path">
-          {steps.map((s, i) => (
-            <NavLink key={s.path} to={s.path} className="path__item">
-              <Text as="span" className="path__num">{i + 1}</Text>
-              <Text as="span" className="path__text"><b>{s.title}</b><small>{s.sub}</small></Text>
-            </NavLink>
+          {groups.map((g) => (
+            <VStack key={g.label} gap={1} className="path__group">
+              <Text as="span" className="path__group-label">{g.label}</Text>
+              {g.steps.map((s, i) => (
+                <NavLink key={s.path} to={s.path} className="path__item">
+                  <Text as="span" className="path__num">{i + 1}</Text>
+                  <Text as="span" className="path__text"><b>{s.title}</b><small>{s.sub}</small></Text>
+                </NavLink>
+              ))}
+            </VStack>
           ))}
         </nav>
         <VStack className="side__bottom">
@@ -104,9 +120,13 @@ function Shell() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/notation" element={<Notation />} />
-            <Route path="/cross" element={<Cross />} />
+            <Route path="/ortega/first-face" element={<Lesson />} />
             {SETS.map((s) => <Route key={s.id} path={s.path} element={<AlgSet set={s} />} />)}
-            <Route path="/solve" element={<Solve />} />
+            <Route path="/cf/corners" element={<Lesson />} />
+            <Route path="/cf/ud-edges" element={<Lesson />} />
+            <Route path="/cf/eo" element={<Lesson />} />
+            <Route path="/cf/middle" element={<Lesson />} />
+            <Route path="/trainer" element={<Trainer />} />
             <Route path="/timer" element={<CubeTimer />} />
             <Route path="/search" element={<Search />} />
             <Route path="/case/:id" element={<CasePage />} />
