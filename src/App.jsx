@@ -9,6 +9,8 @@ import { themes, defaultThemeSlug } from "./astryx-themes.js";
 import { useEffect, useRef, useState } from "react";
 import { MagnifyingGlass, List, X, GearSix } from "@phosphor-icons/react";
 import { SETS } from "./data/sets.js";
+import { ORTEGA_STEPS } from "./data/ortega.js";
+import { CF_PHASES } from "./data/cornersFirst.js";
 import BootLoader from "./components/BootLoader.jsx";
 import { useThemeMode } from "./lib/themeMode.js";
 import Home from "./pages/Home.jsx";
@@ -120,12 +122,12 @@ function Shell() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/notation" element={<Notation />} />
-            <Route path="/ortega/first-face" element={<Lesson />} />
+            <Route path="/ortega/first-face" element={<Lesson step={ORTEGA_STEPS[0]} prev={{ path: "/notation", title: "Notation" }} next={{ path: "/ortega/oll", title: "Ortega OLL" }} />} />
             {SETS.map((s) => <Route key={s.id} path={s.path} element={<AlgSet set={s} />} />)}
-            <Route path="/cf/corners" element={<Lesson />} />
-            <Route path="/cf/ud-edges" element={<Lesson />} />
-            <Route path="/cf/eo" element={<Lesson />} />
-            <Route path="/cf/middle" element={<Lesson />} />
+            <Route path="/cf/corners" element={<Lesson step={CF_PHASES.find((p) => p.id === "corners")} prev={{ path: "/ortega/pbl", title: "Ortega PBL" }} next={{ path: "/cf/ud-edges", title: "U/D edges" }} />} />
+            <Route path="/cf/ud-edges" element={<Lesson step={CF_PHASES.find((p) => p.id === "ud-edges")} prev={{ path: "/cf/corners", title: "Corners" }} next={{ path: "/cf/eo", title: "Edge orientation" }} />} />
+            <Route path="/cf/eo" element={<Lesson step={CF_PHASES.find((p) => p.id === "eo")} prev={{ path: "/cf/ud-edges", title: "U/D edges" }} next={{ path: "/cf/middle", title: "Middle slices" }} />} />
+            <Route path="/cf/middle" element={<Lesson step={CF_PHASES.find((p) => p.id === "middle")} prev={{ path: "/cf/eo", title: "Edge orientation" }} next={{ path: "/trainer", title: "Trainer" }} />} />
             <Route path="/trainer" element={<Trainer />} />
             <Route path="/timer" element={<CubeTimer />} />
             <Route path="/search" element={<Search />} />
