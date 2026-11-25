@@ -406,6 +406,9 @@ code, .mono { font-family: var(--mono); }
 .solve-row { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .solve-row:last-child { border-bottom: 0; padding-bottom: 0; }
 
+/* Trainer */
+.trainer__img { width: min(100%, 320px); padding: 8px; }
+
 /* Cube color settings */
 .cube-color-settings { padding: 12px 0 0; border-top: 1px solid var(--line); }
 .cube-color-settings__grid { gap: 10px; }
