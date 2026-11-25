@@ -57,6 +57,147 @@ function LastLayer({ alg, mode }) {
   );
 }
 
+const ORTEGA_S = 26, ORTEGA_G = 4, ORTEGA_T = 9, ORTEGA_O = 12, ORTEGA_W = 84;
+
+function ortegaCellXY(x, z) {
+  const col = x === -1 ? 0 : 1;
+  const row = z === -1 ? 0 : 1;
+  return [ORTEGA_O + col * (ORTEGA_S + ORTEGA_G), ORTEGA_O + row * (ORTEGA_S + ORTEGA_G)];
+}
+
+function Ortega({ alg }) {
+  const COLORS = useCubeColors();
+  const data = useMemo(() => {
+    const loc = caseState(alg);
+    const f = facelets(loc);
+
+    const topFaces = [-1, 1].flatMap((x) => [-1, 1].map((z) => faceOfSlot(f[slotAt([x, 1, z], [0, 1, 0])])));
+    const pbl = topFaces.every((face) => face === "U");
+
+    const colorOf = (slot) => {
+      const id = f[slot];
+      const face = faceOfSlot(id);
+      if (pbl) return COLORS[face] ?? COLORS.X;
+      return face === "U" ? COLORS.U : COLORS.X;
+    };
+
+    const cells = [];
+    // top face stickers (4 corners)
+    for (const x of [-1, 1]) for (const z of [-1, 1]) {
+      const slot = slotAt([x, 1, z], [0, 1, 0]);
+      const [cx, cy] = ortegaCellXY(x, z);
+      cells.push({ x: cx, y: cy, w: ORTEGA_S, h: ORTEGA_S, fill: colorOf(slot) });
+    }
+    // side stickers around the top
+    for (const x of [-1, 1]) {
+      const slot = slotAt([x, 1, -1], [0, 0, -1]);
+      const [cx] = ortegaCellXY(x, -1);
+      cells.push({ x: cx, y: ORTEGA_O - ORTEGA_T - ORTEGA_G, w: ORTEGA_S, h: ORTEGA_T, fill: colorOf(slot) });
+    }
+    for (const x of [-1, 1]) {
+      const slot = slotAt([x, 1, 1], [0, 0, 1]);
+      const [cx] = ortegaCellXY(x, 1);
+      cells.push({ x: cx, y: ORTEGA_O + 2 * ORTEGA_S + 2 * ORTEGA_G, w: ORTEGA_S, h: ORTEGA_T, fill: colorOf(slot) });
+    }
+    for (const z of [-1, 1]) {
+      const slot = slotAt([-1, 1, z], [-1, 0, 0]);
+      const [, cy] = ortegaCellXY(-1, z);
+      cells.push({ x: ORTEGA_O - ORTEGA_T - ORTEGA_G, y: cy, w: ORTEGA_T, h: ORTEGA_S, fill: colorOf(slot) });
+    }
+    for (const z of [-1, 1]) {
+      const slot = slotAt([1, 1, z], [1, 0, 0]);
+      const [, cy] = ortegaCellXY(1, z);
+      cells.push({ x: ORTEGA_O + 2 * ORTEGA_S + 2 * ORTEGA_G, y: cy, w: ORTEGA_T, h: ORTEGA_S, fill: colorOf(slot) });
+    }
+
+    const centerOf = (p) => [ORTEGA_O + (p[0] === -1 ? 0 : 1) * (ORTEGA_S + ORTEGA_G) + ORTEGA_S / 2,
+                             ORTEGA_O + (p[2] === -1 ? 0 : 1) * (ORTEGA_S + ORTEGA_G) + ORTEGA_S / 2];
+
+    const arrows = [];
+    if (pbl) {
+      SLOTS.forEach((s, id) => {
+        if (s.p[1] !== 1 || s.p[0] === 0 || s.p[2] === 0) return;
+        const from = SLOTS[loc[id]]?.p;
+        if (!from || from[1] !== 1 || from[0] === 0 || from[2] === 0) return;
+        if (from[0] === s.p[0] && from[2] === s.p[2]) return;
+        arrows.push({ a: centerOf(from), b: centerOf(s.p) });
+      });
+    }
+
+    // bottom layer (only when permuted)
+    let bottomCells = null;
+    const bottomArrows = [];
+    if (pbl) {
+      const bArrows = [];
+      SLOTS.forEach((s, id) => {
+        if (s.p[1] !== -1 || s.p[0] === 0 || s.p[2] === 0) return;
+        const from = SLOTS[loc[id]]?.p;
+        if (!from || from[1] !== -1 || from[0] === 0 || from[2] === 0) return;
+        if (from[0] === s.p[0] && from[2] === s.p[2]) return;
+        bArrows.push({ from, home: s.p });
+      });
+      if (bArrows.length > 0) {
+        const bcells = [];
+        for (const x of [-1, 1]) for (const z of [-1, 1]) {
+          const slot = slotAt([x, -1, z], [0, -1, 0]);
+          const [cx, cy] = ortegaCellXY(x, z);
+          bcells.push({ x: cx, y: cy, w: ORTEGA_S, h: ORTEGA_S, fill: COLORS[faceOfSlot(f[slot])] ?? COLORS.X });
+        }
+        for (const x of [-1, 1]) {
+          const slot = slotAt([x, -1, -1], [0, 0, -1]);
+          const [cx] = ortegaCellXY(x, -1);
+          bcells.push({ x: cx, y: ORTEGA_O - ORTEGA_T - ORTEGA_G, w: ORTEGA_S, h: ORTEGA_T, fill: COLORS[faceOfSlot(f[slot])] ?? COLORS.X });
+        }
+        for (const x of [-1, 1]) {
+          const slot = slotAt([x, -1, 1], [0, 0, 1]);
+          const [cx] = ortegaCellXY(x, 1);
+          bcells.push({ x: cx, y: ORTEGA_O + 2 * ORTEGA_S + 2 * ORTEGA_G, w: ORTEGA_S, h: ORTEGA_T, fill: COLORS[faceOfSlot(f[slot])] ?? COLORS.X });
+        }
+        for (const z of [-1, 1]) {
+          const slot = slotAt([-1, -1, z], [-1, 0, 0]);
+          const [, cy] = ortegaCellXY(-1, z);
+          bcells.push({ x: ORTEGA_O - ORTEGA_T - ORTEGA_G, y: cy, w: ORTEGA_T, h: ORTEGA_S, fill: COLORS[faceOfSlot(f[slot])] ?? COLORS.X });
+        }
+        for (const z of [-1, 1]) {
+          const slot = slotAt([1, -1, z], [1, 0, 0]);
+          const [, cy] = ortegaCellXY(1, z);
+          bcells.push({ x: ORTEGA_O + 2 * ORTEGA_S + 2 * ORTEGA_G, y: cy, w: ORTEGA_T, h: ORTEGA_S, fill: COLORS[faceOfSlot(f[slot])] ?? COLORS.X });
+        }
+        const bArrowOut = bArrows.map(({ from, home }) => ({ a: centerOf(from), b: centerOf(home) }));
+        bottomCells = bcells;
+        bottomArrows.push(...bArrowOut);
+    }
+  }
+
+    return { cells, arrows, bottomCells, bottomArrows: bottomArrows.length ? bottomArrows : [] };
+  }, [alg, COLORS]);
+
+  const renderSvg = (cells, arrowsList) => (
+    <svg viewBox={`0 0 ${ORTEGA_W} ${ORTEGA_W}`} className="case-svg" role="img" aria-label="Top view of the case">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#1b1f27" />
+        </marker>
+      </defs>
+      {cells.map((c, i) => <rect key={i} x={c.x} y={c.y} width={c.w} height={c.h} rx="3" fill={c.fill} />)}
+      {arrowsList.map(({ a, b }, i) => {
+        const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+        if (!len) return null;
+        const k = 7 / len;
+        return <line key={i} x1={a[0] + dx * k} y1={a[1] + dy * k} x2={b[0] - dx * k} y2={b[1] - dy * k}
+          stroke="#1b1f27" strokeWidth="2.4" strokeLinecap="round" markerEnd="url(#ah)" />;
+      })}
+    </svg>
+  );
+
+  return (
+    <>
+      {renderSvg(data.cells, data.arrows)}
+      {data.bottomCells && renderSvg(data.bottomCells, data.bottomArrows)}
+    </>
+  );
+}
+
 const VIEW = { FR: [1, 1], FL: [-1, 1], BR: [1, -1], BL: [-1, -1] };
 const PAIR = { FR: ["1,-1,1", "1,0,1"], FL: ["-1,-1,1", "-1,0,1"], BR: ["1,-1,-1", "1,0,-1"], BL: ["-1,-1,-1", "-1,0,-1"] };
 
@@ -94,6 +235,7 @@ function FirstTwoLayers({ alg, slot = "FR" }) {
 }
 
 export default memo(function CaseImage({ alg, view, slot }) {
+  if (view === "ortega") return <Ortega alg={alg} />;
   if (view === "f2l") return <FirstTwoLayers alg={alg} slot={slot} />;
   return <LastLayer alg={alg} mode={view} />;
 });
