@@ -7,10 +7,11 @@ import { Heading } from "@astryxdesign/core/Heading";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Play, Stop, ArrowCounterClockwise, Trash, Timer, Flag } from "@phosphor-icons/react";
+import { randomScrambleForEvent } from "cubing/scramble";
 import { movesToString } from "../lib/cube.js";
 
 const FACES = ["U", "D", "L", "R", "F", "B"];
-function randomScramble() {
+function randomScramble333() {
   const moves = [];
   let last = "";
   for (let i = 0; i < 20; i++) {
@@ -19,6 +20,11 @@ function randomScramble() {
     moves.push({ face: f, amount: 1 + ((Math.random() * 3) | 0) });
   }
   return movesToString(moves);
+}
+
+async function scrambleForEvent(event) {
+  if (event === "222") return (await randomScrambleForEvent("222")).toString();
+  return randomScramble333();
 }
 
 function format(ms) {
@@ -44,6 +50,23 @@ function normalizeHistory(raw) {
   }).filter(Boolean).slice(0, 100);
 }
 
+const HISTORY_KEYS = { "222": "cube-timer-history-222", "333": "cube-timer-history-333" };
+const LEGACY_HISTORY_KEY = "cube-timer-history";
+
+function migrateTimerHistory() {
+  try {
+    const legacy = localStorage.getItem(LEGACY_HISTORY_KEY);
+    if (legacy != null && localStorage.getItem(HISTORY_KEYS["333"]) == null) {
+      localStorage.setItem(HISTORY_KEYS["333"], legacy);
+    }
+    if (legacy != null) localStorage.removeItem(LEGACY_HISTORY_KEY);
+  } catch {}
+}
+
+function loadHistory(event) {
+  return normalizeHistory(loadJSON(HISTORY_KEYS[event] || HISTORY_KEYS["333"], []));
+}
+
 function effectiveMs(solve) {
   if (!solve || solve.penalty === "dnf") return null;
   return solve.t + (solve.penalty === "+2" ? 2000 : 0);
@@ -62,10 +85,22 @@ function aoN(history, n) {
 }
 
 export default function CubeTimer() {
+  const [event, setEvent] = useState(() => {
+    const saved = localStorage.getItem("cube-timer-event");
+    return saved === "222" || saved === "333" ? saved : "333";
+  });
   const [running, setRunning] = useState(false);
   const [elapsed, setElapsed] = useState(0);
-  const [history, setHistory] = useState(() => normalizeHistory(loadJSON("cube-timer-history", [])));
-  const [scramble, setScramble] = useState(() => localStorage.getItem("cube-timer-scramble") || randomScramble());
+  const [history, setHistory] = useState(() => {
+    migrateTimerHistory();
+    const saved = localStorage.getItem("cube-timer-event");
+    const ev = saved === "222" || saved === "333" ? saved : "333";
+    return loadHistory(ev);
+  });
+  const [scramble, setScramble] = useState(() => {
+    const saved = localStorage.getItem("cube-timer-event");
+    return saved === "222" ? "..." : (localStorage.getItem("cube-timer-scramble") || randomScramble333());
+  });
   const [inspectionOn, setInspectionOn] = useState(() => loadJSON("cube-timer-inspection", false));
   const [holdToStart, setHoldToStart] = useState(() => loadJSON("cube-timer-hold", true));
   const [inspecting, setInspecting] = useState(false);
@@ -80,11 +115,19 @@ export default function CubeTimer() {
   const inspectStartRef = useRef(0);
   const inspectRafRef = useRef(0);
   const spaceHeldRef = useRef(false);
+  const eventRef = useRef(event);
+  const scrambleReqRef = useRef(0);
+  const historyEventRef = useRef(event);
 
   useEffect(() => { runningRef.current = running; }, [running]);
   useEffect(() => { inspectingRef.current = inspecting; }, [inspecting]);
   useEffect(() => { armedRef.current = armed; }, [armed]);
-  useEffect(() => { saveJSON("cube-timer-history", history); }, [history]);
+  useEffect(() => { eventRef.current = event; }, [event]);
+  useEffect(() => {
+    if (historyEventRef.current !== event) return;
+    saveJSON(HISTORY_KEYS[event] || HISTORY_KEYS["333"], history);
+  }, [history, event]);
+  useEffect(() => { try { localStorage.setItem("cube-timer-event", event); } catch {} }, [event]);
   useEffect(() => { saveJSON("cube-timer-inspection", inspectionOn); }, [inspectionOn]);
   useEffect(() => { saveJSON("cube-timer-hold", holdToStart); }, [holdToStart]);
   useEffect(() => { try { localStorage.setItem("cube-timer-scramble", scramble); } catch {} }, [scramble]);
@@ -109,13 +152,25 @@ export default function CubeTimer() {
     return () => cancelAnimationFrame(inspectRafRef.current);
   }, [inspecting]);
 
-  const newScramble = useCallback(() => setScramble(randomScramble()), []);
+  const newScramble = useCallback((ev) => {
+    const target = ev === "222" || ev === "333" ? ev : eventRef.current;
+    const req = ++scrambleReqRef.current;
+    scrambleForEvent(target).then((s) => {
+      if (req === scrambleReqRef.current) setScramble(s);
+    }).catch(() => {
+      if (req === scrambleReqRef.current) setScramble(target === "333" ? randomScramble333() : "R U R' U'");
+    });
+  }, []);
+
+  useEffect(() => {
+    if (scramble === "...") newScramble(event);
+  }, [scramble, event, newScramble]);
 
   const finishSolve = useCallback((t) => {
     const solve = { t, penalty: "ok", scramble, at: Date.now() };
     setHistory((h) => [solve, ...h].slice(0, 100));
-    setScramble(randomScramble());
-  }, [scramble]);
+    newScramble();
+  }, [scramble, newScramble]);
 
   const stopTimer = useCallback(() => {
     if (!runningRef.current) return;
@@ -150,6 +205,17 @@ export default function CubeTimer() {
     setElapsed(0);
     setInspectionLeft(15000);
   }, []);
+
+  const changeEvent = useCallback((next) => {
+    if (next === eventRef.current) return;
+    if (runningRef.current || inspectingRef.current) return;
+    eventRef.current = next;
+    historyEventRef.current = next;
+    setEvent(next);
+    setHistory(loadHistory(next));
+    reset();
+    newScramble(next);
+  }, [newScramble, reset]);
 
   useEffect(() => {
     const down = (e) => {
@@ -237,6 +303,8 @@ export default function CubeTimer() {
             </HStack>
 
             <HStack gap={2} wrap="wrap" className="chips--scroll">
+              <Button label="2x2" variant={event === "222" ? "primary" : "secondary"} size="sm" onClick={() => changeEvent("222")} isDisabled={running || inspecting} />
+              <Button label="3x3" variant={event === "333" ? "primary" : "secondary"} size="sm" onClick={() => changeEvent("333")} isDisabled={running || inspecting} />
               <Button label={`Inspection: ${inspectionOn ? "On" : "Off"}`} variant={inspectionOn ? "primary" : "secondary"} size="sm" icon={<Icon icon={Timer} size="sm" />} onClick={() => setInspectionOn((v) => !v)} isDisabled={running || inspecting} />
               <Button label={`Hold to start: ${holdToStart ? "On" : "Off"}`} variant={holdToStart ? "primary" : "secondary"} size="sm" icon={<Icon icon={Flag} size="sm" />} onClick={() => setHoldToStart((v) => !v)} isDisabled={running || inspecting} />
             </HStack>
