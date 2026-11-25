@@ -27,7 +27,32 @@ export const ORTEGA_PBL = [
 ];
 
 export const ORTEGA_STEPS = [
-  { n: 1, title: "First face", sub: "Make the white face", body: "Solve the white face only — the side colours do not have to match. Plan it in inspection; most first faces take 4–6 moves." },
-  { n: 2, title: "OLL", sub: "Orient the top", body: "Make the top face yellow with one of 7 algorithms. Count the yellow stickers on top to find the group." },
-  { n: 3, title: "PBL", sub: "Permute both layers", body: "Check each layer for headlights, then solve both layers with one of 5 algorithms. Finish with a U or D turn." },
+  {
+    n: 1, title: "First face", sub: "Make the white face",
+    body: "Build the white face on one side of the 2x2. Unlike a 3x3 cross, you’re solving four corner pieces — their white stickers must all face the same way, and the side colours don’t need to match yet. Most first faces take 4–6 moves and can be planned in inspection.",
+    tips: [
+      { t: "Hold white down", d: "Keep the white face on the bottom (D) so you can see the pieces you’re placing. This matches the rest of the site’s orientation." },
+      { t: "Plan in inspection", d: "Look for an easy white corner to start with, then track where the other three need to go. A full first-face plan in inspection saves time." },
+      { t: "No side matching yet", d: "Only the white face matters here. The side colours get fixed in PBL — don’t waste moves trying to permute them now." },
+      { t: "Use simple inserts", d: "Bring a white corner above its spot in the top layer, then insert with R U R', R U' R', or similar short triggers." },
+    ],
+  },
+  {
+    n: 2, title: "OLL", sub: "Orient the top",
+    body: "Orient the last layer: make the whole top face yellow. After the first face, there are only 7 possible OLL cases. Count how many yellow stickers are on top, then look at the side stickers to identify the exact case.",
+    tips: [
+      { t: "Count top yellows", d: "1 yellow on top = Sune/Antisune. 0 on top = H/Pi. 2 on top = U/T/L. This quickly narrows to a group." },
+      { t: "Check the sides", d: "Side yellow stickers distinguish cases within a group (e.g. H vs Pi, U vs T vs L)." },
+      { t: "Learn in groups", d: "Start with Sune and Antisune, then the 0-yellow pair, then the 2-yellow cases. The 7 algs are short and fast." },
+    ],
+  },
+  {
+    n: 3, title: "PBL", sub: "Permute both layers",
+    body: "Permute both layers: solve the positions of the top and bottom corners in one algorithm. Look for headlights — two matching colours on one side — on the top and bottom layers, then pick the PBL case.",
+    tips: [
+      { t: "Find headlights", d: "Headlights = two adjacent corners on a layer show the same side colour. A layer with no headlights is a diagonal swap." },
+      { t: "Check both layers", d: "Top and bottom can each be adjacent or diagonal. That gives 5 total cases: adj-top, diag-top, adj-adj, diag-diag, adj-diag." },
+      { t: "AUF finish", d: "After PBL, do a U or D turn to align the solved cube with the centres/front colour." },
+    ],
+  },
 ];
