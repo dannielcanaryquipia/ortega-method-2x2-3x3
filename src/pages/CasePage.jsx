@@ -53,7 +53,12 @@ export default function CasePage() {
           <Heading level={1}>{c.name}</Heading>
           {algs.length > 1 && <Text type="supporting" color="secondary">{algs.length} algorithms available — pick one below</Text>}
           <VStack className="case__img"><CaseImage alg={current.alg} view={c.set.view} slot={c.slot} /></VStack>
-          <Text type="supporting" color="secondary">{c.set.title} recognition pattern</Text>
+          {c.recog && (
+            <VStack gap={1} className="bento-cell">
+              <Text type="supporting" color="secondary" weight="bold">How to recognize it</Text>
+              <Text type="body">{c.recog}</Text>
+            </VStack>
+          )}
 
           {algs.length > 1 ? (
             <VStack className="algs" role="group" aria-label="Algorithms — pick one to watch">

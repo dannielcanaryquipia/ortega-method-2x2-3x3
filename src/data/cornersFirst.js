@@ -12,7 +12,11 @@ export const CF_PHASES = [
   },
   {
     n: 2, id: "ud-edges", title: "U/D edges", sub: "White and yellow edges",
-    body: "Insert the white and yellow edges with slice moves. Net-zero rule: if every slice move is undone and the U/D turns add back to zero, the corners stay solved. Example: M' U M U' moves only edges. Track the next edge while the current one drops in.",
+    body: "Insert the white and yellow edges with slice moves. Net-zero rule: if every slice move is undone and the U/D turns add back to zero, the corners stay solved. Track the next edge while the current one drops in.",
+    alg: "M' U M U'",
+    algLabel: "Net-zero example: corners stay solved",
+    puzzle: "3x3x3",
+    stickering: "CORNERS",
     cases: [],
   },
   {

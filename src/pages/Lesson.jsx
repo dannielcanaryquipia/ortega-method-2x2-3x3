@@ -8,6 +8,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import CubePlayer from "../components/CubePlayer.jsx";
+import CaseImage from "../components/CaseImage.jsx";
 
 export default function Lesson({ step, prev, next }) {
   if (!step) {
@@ -33,6 +34,27 @@ export default function Lesson({ step, prev, next }) {
             </VStack>
           ))}
         </Grid>
+      )}
+      {Array.isArray(step.cases) && step.cases.length > 0 && (
+        <VStack gap={2}>
+          <Text weight="bold">Cases in this phase ({step.cases.length})</Text>
+          <Grid columns={{ minWidth: 120, max: 6 }} gap={2}>
+            {step.cases.map((c) => (
+              <Link key={c.id} to={`/case/${c.id}`} style={{ textDecoration: "none" }}>
+                <VStack gap={1} vAlign="center">
+                  <VStack width={72}><CaseImage alg={c.alg} view={c.set?.view || "ortega"} /></VStack>
+                  <Text type="supporting" color="secondary">{c.name}</Text>
+                </VStack>
+              </Link>
+            ))}
+          </Grid>
+        </VStack>
+      )}
+      {Array.isArray(step.cases) && step.cases.length === 0 && step.n >= 3 && (
+        <VStack gap={1} className="bento-cell">
+          <Text type="supporting" color="secondary" weight="bold">Your notes</Text>
+          <Text type="body" color="secondary">This phase is yours to define. Add your own recognition notes and H-move cases in the data files when you're ready — the site will display them automatically.</Text>
+        </VStack>
       )}
     </VStack>
   );
