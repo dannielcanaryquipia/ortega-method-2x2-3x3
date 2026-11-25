@@ -19,6 +19,12 @@ export default function BootLoader({ onDone }) {
       onDone?.();
     };
 
+    const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      const id = setTimeout(finish, 150);
+      return () => clearTimeout(id);
+    }
+
     const p = new TwistyPlayer({
       puzzle: "3x3x3",
       alg: SOLVE_ALG,

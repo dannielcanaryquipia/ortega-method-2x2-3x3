@@ -56,9 +56,10 @@ export default function CasePage() {
           <Text type="supporting" color="secondary">{c.set.title} recognition pattern</Text>
 
           {algs.length > 1 ? (
-            <VStack className="algs" role="listbox" aria-label="Algorithms — pick one to watch">
+            <VStack className="algs" role="group" aria-label="Algorithms — pick one to watch">
               {algs.map((a, idx) => (
                 <Button key={idx} label={`${a.label}: ${a.alg}`} variant={idx === sel ? "primary" : "secondary"} size="sm"
+                  aria-pressed={idx === sel}
                   onClick={() => setSel(idx)} />
               ))}
             </VStack>

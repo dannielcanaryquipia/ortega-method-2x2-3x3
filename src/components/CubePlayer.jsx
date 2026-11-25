@@ -183,7 +183,8 @@ export default function CubePlayer({ alg, puzzle = "3x3x3", stickering = "full",
     model.detailedTimelineInfo.addFreshListener(onTime);
     model.playingInfo.addFreshListener(onPlay);
     let loopTimer;
-    if (autoLoop) {
+    const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (autoLoop && !prefersReducedMotion) {
       const onEnd = (info) => {
         if (info.atEnd) { clearTimeout(loopTimer); loopTimer = setTimeout(() => { p.jumpToStart(); p.play(); }, 900); }
       };

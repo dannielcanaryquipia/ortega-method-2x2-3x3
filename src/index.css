@@ -77,6 +77,21 @@ code, .mono { font-family: var(--mono); }
   border-radius: 8px;
 }
 .search:focus-within, .filter-input:focus { outline: none; }
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  z-index: 100;
+}
+.skip-link:focus-visible { transform: translateY(0); }
+#main-content { scroll-margin-top: 80px; }
 
 /* Layout */
 .shell { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }

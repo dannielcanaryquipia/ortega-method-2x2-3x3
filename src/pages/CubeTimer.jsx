@@ -118,13 +118,14 @@ export default function CubeTimer() {
   const eventRef = useRef(event);
   const scrambleReqRef = useRef(0);
   const historyEventRef = useRef(event);
+  const loadedEventRef = useRef(event);
 
   useEffect(() => { runningRef.current = running; }, [running]);
   useEffect(() => { inspectingRef.current = inspecting; }, [inspecting]);
   useEffect(() => { armedRef.current = armed; }, [armed]);
   useEffect(() => { eventRef.current = event; }, [event]);
   useEffect(() => {
-    if (historyEventRef.current !== event) return;
+    if (historyEventRef.current !== event || loadedEventRef.current !== event) return;
     saveJSON(HISTORY_KEYS[event] || HISTORY_KEYS["333"], history);
   }, [history, event]);
   useEffect(() => { try { localStorage.setItem("cube-timer-event", event); } catch {} }, [event]);
@@ -211,6 +212,7 @@ export default function CubeTimer() {
     if (runningRef.current || inspectingRef.current) return;
     eventRef.current = next;
     historyEventRef.current = next;
+    loadedEventRef.current = next;
     setEvent(next);
     setHistory(loadHistory(next));
     reset();
@@ -283,7 +285,7 @@ export default function CubeTimer() {
                 <Text weight="bold">Scramble</Text>
                 <Text type="body" className="mono" style={{ wordBreak: "break-word" }}>{scramble}</Text>
               </VStack>
-              <Button label="New scramble" variant="secondary" size="sm" icon={<Icon icon={ArrowCounterClockwise} size="sm" />} onClick={newScramble} isDisabled={running || inspecting} />
+              <Button label="New scramble" variant="secondary" size="sm" icon={<Icon icon={ArrowCounterClockwise} size="sm" />} onClick={() => newScramble()} isDisabled={running || inspecting} />
             </HStack>
 
             <VStack className={`timer-display mono ${armed ? "timer-display--armed" : ""} ${inspectWarn ? "timer-display--warn" : ""} ${inspectOver ? "timer-display--over" : ""}`} aria-live="polite">
@@ -346,7 +348,7 @@ export default function CubeTimer() {
                 })}
               </VStack>
             )}
-            {history.length > 0 && <Button label="Clear session" variant="secondary" size="sm" onClick={() => { setHistory([]); try { localStorage.removeItem("cube-timer-history"); } catch {} }} />}
+            {history.length > 0 && <Button label="Clear session" variant="secondary" size="sm" onClick={() => { setHistory([]); try { localStorage.removeItem(HISTORY_KEYS[event] || HISTORY_KEYS["333"]); } catch {} }} />}
           </VStack>
         </GridSpan>
       </Grid>

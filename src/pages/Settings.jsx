@@ -32,8 +32,8 @@ const TECH_STACK = [
   { name: "oxlint", detail: "Fast linting for source quality checks" },
   { name: "Playwright-core", detail: "Headless browser UI verification" },
   {
-    name: "Sticker-level simulator & IDA* solver",
-    detail: "Hand-written cube simulator and solving engine used by the platform",
+    name: "Sticker-level cube simulator",
+    detail: "Hand-written 3x3 simulator used for diagrams, recognition, and verification",
   },
 ];
 
@@ -61,7 +61,7 @@ export default function Settings() {
   const mode = useThemeMode();
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = "Settings & About · Layer by Layer";
+    document.title = "Settings & About · Corners First";
     return () => {
       document.title = previousTitle;
     };
@@ -69,10 +69,10 @@ export default function Settings() {
 
   return (
     <VStack gap={5} as="section" aria-labelledby="settings-title">
-      <title>Settings &amp; About · Layer by Layer</title>
+      <title>Settings &amp; About · Corners First</title>
       <meta
         name="description"
-        content="About Layer by Layer, a clean CFOP 3x3 Rubik's Cube learning platform. View the tech stack, creator information, and copyright details."
+        content="About Corners First, a clean learning platform for the 2x2 Ortega method and the 3x3 corners-first method. View the tech stack, creator information, and copyright details."
       />
 
       <VStack gap={2}>
@@ -81,14 +81,14 @@ export default function Settings() {
           <Heading level={1} id="settings-title">Settings &amp; About</Heading>
         </HStack>
         <Text type="body" color="secondary">
-          Project information, technology, and credits for Layer by Layer.
+          Project information, technology, and credits for Corners First.
         </Text>
       </VStack>
 
       <SectionCard icon={Sun} title="Appearance">
         <VStack gap={2}>
           <Text type="body" color="secondary">
-            Choose how Layer by Layer looks. System follows your device appearance setting.
+            Choose how Corners First looks. System follows your device appearance setting.
           </Text>
           <HStack gap={2} wrap="wrap" role="group" aria-label="Color mode">
             {MODE_OPTIONS.map((opt) => (
@@ -111,10 +111,10 @@ export default function Settings() {
 
       <SectionCard icon={Info} title="About Website">
         <VStack gap={2}>
-          <Text type="body" weight="semibold">Layer by Layer</Text>
+          <Text type="body" weight="semibold">Corners First</Text>
           <Text type="body" color="secondary">
-            Layer by Layer is a clean CFOP 3x3 Rubik&apos;s Cube learning platform.
-            It guides learners through Cross, F2L, OLL, and PLL with clear
+            Corners First is a clean learning platform for the 2x2 Ortega method
+            and a 3x3 corners-first method. It teaches each case with clear
             recognition diagrams, verified algorithms, and interactive 3D playback.
           </Text>
         </VStack>
@@ -159,7 +159,7 @@ export default function Settings() {
             &copy; {CURRENT_YEAR} Danniel Canary Quipia. All rights reserved.
           </Text>
           <Text type="supporting" color="secondary">
-            Layer by Layer and its original content, design, and educational materials
+            Corners First and its original content, design, and educational materials
             are protected by copyright. Unauthorized reproduction or distribution is
             prohibited.
           </Text>

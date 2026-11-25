@@ -78,6 +78,7 @@ function Shell() {
   ];
   return (
     <VStack className="shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <VStack as="aside" id="sidebar" className={`side ${navOpen ? "side--open" : ""}`}>
         <HStack className="side__top">
           <NavLink to="/" className="brand" end>
@@ -118,7 +119,7 @@ function Shell() {
           </button>
           <SearchBox />
         </header>
-        <main className="content">
+        <main className="content" id="main-content" tabIndex={-1}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/notation" element={<Notation />} />
