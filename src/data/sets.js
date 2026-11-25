@@ -1,6 +1,7 @@
 import { OLL, PLL } from "./ll.js";
 import f2lData from "./f2l.json";
 import { mirrorAlg } from "../lib/cube.js";
+import { ORTEGA_OLL, ORTEGA_PBL } from "./ortega.js";
 
 function withMirror(c) {
   const alt = c.alt || mirrorAlg(c.alg);
@@ -12,7 +13,7 @@ function withMirror(c) {
 const F2L = f2lData.f2l.map(withMirror);
 const ADV_F2L = f2lData.advanced.map(withMirror);
 
-export const SETS = [
+export const CFOP_SETS = [
   {
     id: "f2l", path: "/f2l", title: "F2L", subtitle: "First two layers", stickering: "F2L", view: "f2l",
     intro: "Pair a white corner with its middle-layer edge in the top layer, then insert the pair into its slot. Every case uses a short, finger-trick-friendly algorithm — mostly R, U and F — for the front-right slot with the cross solved on the bottom.",
@@ -39,5 +40,20 @@ export const SETS = [
   },
 ];
 
-export const ALL_CASES = SETS.flatMap((s) => s.cases.map((c) => ({ ...c, set: s })));
+export const SETS = [
+  {
+    id: "ortega-oll", path: "/ortega/oll", title: "Ortega OLL", subtitle: "Orient the top",
+    track: "ortega", puzzle: "2x2x2", stickering: "full", view: "ortega",
+    intro: "Make the top face yellow. Count the yellow stickers on top to find the group, then check the sides.",
+    groups: ["1 corner oriented", "0 corners oriented", "2 corners oriented"], cases: ORTEGA_OLL,
+  },
+  {
+    id: "ortega-pbl", path: "/ortega/pbl", title: "Ortega PBL", subtitle: "Permute both layers",
+    track: "ortega", puzzle: "2x2x2", stickering: "full", view: "ortega",
+    intro: "Look for headlights — two matching colours on one side — on the top and bottom layers, then solve both layers with one algorithm.",
+    groups: ["Top layer only", "Both layers"], cases: ORTEGA_PBL,
+  },
+];
+
+export const ALL_CASES = [...CFOP_SETS, ...SETS].flatMap((s) => s.cases.map((c) => ({ ...c, set: s })));
 export const findCase = (id) => ALL_CASES.find((c) => c.id === id);
