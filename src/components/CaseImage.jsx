@@ -116,7 +116,7 @@ function Ortega({ alg }) {
     const arrows = [];
     if (pbl) {
       SLOTS.forEach((s, id) => {
-        if (s.p[1] !== 1 || s.p[0] === 0 || s.p[2] === 0) return;
+        if (s.n[1] !== 1 || s.p[1] !== 1 || s.p[0] === 0 || s.p[2] === 0) return;
         const from = SLOTS[loc[id]]?.p;
         if (!from || from[1] !== 1 || from[0] === 0 || from[2] === 0) return;
         if (from[0] === s.p[0] && from[2] === s.p[2]) return;
@@ -130,7 +130,7 @@ function Ortega({ alg }) {
     if (pbl) {
       const bArrows = [];
       SLOTS.forEach((s, id) => {
-        if (s.p[1] !== -1 || s.p[0] === 0 || s.p[2] === 0) return;
+        if (s.n[1] !== -1 || s.p[1] !== -1 || s.p[0] === 0 || s.p[2] === 0) return;
         const from = SLOTS[loc[id]]?.p;
         if (!from || from[1] !== -1 || from[0] === 0 || from[2] === 0) return;
         if (from[0] === s.p[0] && from[2] === s.p[2]) return;
