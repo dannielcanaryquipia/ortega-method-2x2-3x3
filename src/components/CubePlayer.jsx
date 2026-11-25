@@ -15,11 +15,12 @@ const MASKS = {
   F2L: "EDGES:----DDDD----,CORNERS:----DDDD,CENTERS:------",
   OLL: "EDGES:DDDDOOOODDDD,CORNERS:DDDDOOOO,CENTERS:DDDDD-",
   PLL: "EDGES:DDDD----DDDD,CORNERS:DDDD----,CENTERS:DDDDD-",
+  CORNERS: "EDGES:IIIIIIIIIIII,CORNERS:--------,CENTERS:------",
 };
 
 const LONGITUDE = { FR: 31, FL: -31, BR: 149, BL: -149 };
 
-export default function CubePlayer({ alg, stickering = "full", anchor = "end", autoLoop = false, compact = false, slot, setup = "", showFingers = false, phases = null }) {
+export default function CubePlayer({ alg, puzzle = "3x3x3", stickering = "full", anchor = "end", autoLoop = false, compact = false, slot, setup = "", showFingers = false, phases = null }) {
   const host = useRef(null);
   const player = useRef(null);
   const [playing, setPlaying] = useState(false);
@@ -147,11 +148,11 @@ export default function CubePlayer({ alg, stickering = "full", anchor = "end", a
 
   useEffect(() => {
     const p = new TwistyPlayer({
-      puzzle: "3x3x3",
+      puzzle,
       alg,
       experimentalSetupAlg: setup ? `z2 ${setup}` : "z2",
       experimentalSetupAnchor: anchor,
-      ...(MASKS[stickering] ? { experimentalStickeringMaskOrbits: MASKS[stickering] } : {}),
+      ...(puzzle === "2x2x2" && stickering !== "full" ? {} : (MASKS[stickering] ? { experimentalStickeringMaskOrbits: MASKS[stickering] } : {})),
       background: "none",
       controlPanel: "none",
       hintFacelets: "none",
@@ -199,7 +200,7 @@ export default function CubePlayer({ alg, stickering = "full", anchor = "end", a
       player.current = null;
     };
   // oxlint-disable-next-line react-hooks/exhaustive-deps -- speed/cubeColors are synced by dedicated effects; recreating the player on them would break playback
-  }, [alg, stickering, anchor, autoLoop, slot, setup, resetTimer, startTimer, stopTimer, applyCubeColors]);
+  }, [alg, puzzle, stickering, anchor, autoLoop, slot, setup, resetTimer, startTimer, stopTimer, applyCubeColors]);
 
   useEffect(() => { if (player.current) player.current.tempoScale = speed; }, [speed]);
 

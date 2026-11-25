@@ -86,7 +86,7 @@ export default function CasePage() {
         </VStack>
 
         <VStack className="case__player">
-          <CubePlayer key={c.id + sel} alg={current.alg} stickering={c.set.stickering} anchor="end" slot={c.slot}
+          <CubePlayer key={c.id + sel} alg={current.alg} puzzle={c.set.puzzle} stickering={c.set.stickering} anchor="end" slot={c.slot}
             showFingers phases={[{ label: c.set.title, len: 999 }]} />
         </VStack>
       </VStack>
