@@ -22,6 +22,9 @@ import CubeTimer from "./pages/CubeTimer.jsx";
 import Settings from "./pages/Settings.jsx";
 import Lesson from "./pages/Lesson.jsx";
 import Trainer from "./pages/Trainer.jsx";
+import MyMethod from "./pages/MyMethod.jsx";
+import PracticePlan from "./pages/PracticePlan.jsx";
+import CfSolve from "./pages/CfSolve.jsx";
 
 function SearchBox() {
   const nav = useNavigate();
@@ -66,12 +69,15 @@ function Shell() {
       { path: "/ortega/pbl", title: "Ortega PBL", sub: "Permute both layers" },
     ]},
     { label: "3x3 Corners-First", steps: [
+      { path: "/cf/about", title: "My method", sub: "Where it came from" },
       { path: "/cf/corners", title: "Corners", sub: "Ortega on a 3x3" },
       { path: "/cf/ud-edges", title: "U/D edges", sub: "White and yellow edges" },
       { path: "/cf/eo", title: "Edge orientation", sub: "Spot flipped edges" },
       { path: "/cf/middle", title: "Middle slices", sub: "Pattern recognition + H moves" },
     ]},
     { label: "Practice", steps: [
+      { path: "/solve", title: "Solve", sub: "Any scramble · 2x2 & 3x3" },
+      { path: "/practice/plan", title: "Practice plan", sub: "8 weeks to sub-28" },
       { path: "/trainer", title: "Trainer", sub: "Random case drills" },
       { path: "/timer", title: "Timer", sub: "2x2 and 3x3" },
     ]},
@@ -125,7 +131,10 @@ function Shell() {
             <Route path="/notation" element={<Notation />} />
             <Route path="/ortega/first-face" element={<Lesson step={ORTEGA_STEPS[0]} prev={{ path: "/notation", title: "Notation" }} next={{ path: "/ortega/oll", title: "Ortega OLL" }} />} />
             {SETS.map((s) => <Route key={s.id} path={s.path} element={<AlgSet set={s} />} />)}
-            <Route path="/cf/corners" element={<Lesson step={CF_PHASES.find((p) => p.id === "corners")} prev={{ path: "/ortega/pbl", title: "Ortega PBL" }} next={{ path: "/cf/ud-edges", title: "U/D edges" }} />} />
+            <Route path="/cf/about" element={<MyMethod />} />
+            <Route path="/practice/plan" element={<PracticePlan />} />
+            <Route path="/solve" element={<CfSolve />} />
+            <Route path="/cf/corners" element={<Lesson step={CF_PHASES.find((p) => p.id === "corners")} prev={{ path: "/cf/about", title: "My method" }} next={{ path: "/cf/ud-edges", title: "U/D edges" }} />} />
             <Route path="/cf/ud-edges" element={<Lesson step={CF_PHASES.find((p) => p.id === "ud-edges")} prev={{ path: "/cf/corners", title: "Corners" }} next={{ path: "/cf/eo", title: "Edge orientation" }} />} />
             <Route path="/cf/eo" element={<Lesson step={CF_PHASES.find((p) => p.id === "eo")} prev={{ path: "/cf/ud-edges", title: "U/D edges" }} next={{ path: "/cf/middle", title: "Middle slices" }} />} />
             <Route path="/cf/middle" element={<Lesson step={CF_PHASES.find((p) => p.id === "middle")} prev={{ path: "/cf/eo", title: "Edge orientation" }} next={{ path: "/trainer", title: "Trainer" }} />} />

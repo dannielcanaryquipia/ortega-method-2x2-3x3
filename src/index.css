@@ -327,6 +327,9 @@ code, .mono { font-family: var(--mono); }
 .net-face--B { grid-column: 4; grid-row: 2; }
 .net-face--D { grid-column: 2; grid-row: 3; }
 .net-cell { width: 30px; height: 30px; border: 1px solid rgba(0, 0, 0, .18); border-radius: 4px; padding: 0; }
+/* 2x2: two cells per face and no fixed centres, so the squares are larger to stay the same size on screen */
+.net--222 .net-face { grid-template-columns: repeat(2, 1fr); }
+.net--222 .net-cell { width: 44px; height: 44px; }
 .net-cell:not(:disabled):hover { outline: 2px solid var(--ink); outline-offset: 1px; }
 .net-cell--fixed { cursor: default; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .25); }
 .solve__actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -338,6 +341,9 @@ code, .mono { font-family: var(--mono); }
 .note--warn { background: color-mix(in srgb, var(--learning) 18%, var(--surface)); color: var(--ink); }
 .solve__hint { display: flex; flex-direction: column; gap: 10px; }
 .solve__hint p { margin: 0; color: var(--muted); }
+/* The 2x2 editor card is much taller than the hint, so the hint keeps its own height (like the CFOP site) */
+@media (min-width: 760px) { .solve__hint { align-self: start; } }
+.editor-colors { border-top: 1px solid var(--line); padding-top: 14px; }
 .solve__summary { font-size: 14px; color: var(--muted); margin: 0; display: flex; align-items: baseline; gap: 8px; }
 .solve__summary b { font-size: 24px; font-weight: 750; letter-spacing: -.02em; color: var(--ink); margin-right: 2px; }
 .solve__player { width: 100%; max-width: 460px; align-self: center; }
@@ -376,10 +382,12 @@ code, .mono { font-family: var(--mono); }
   .scrim { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, .45); }
   .hamburger { display: grid; }
   .top { padding: 10px 16px; display: flex; align-items: center; gap: 10px; }
+  .top .search { flex: 1; min-width: 0; }
   .content { padding: 20px 16px; }
   .notation, .case__grid { grid-template-columns: minmax(0, 1fr); }
   /* Keep the 4-face net inside the editor card at every width */
   .net-cell { width: clamp(16px, calc((100vw - 140px) / 12), 30px); height: clamp(16px, calc((100vw - 140px) / 12), 30px); }
+  .net--222 .net-cell { width: clamp(24px, calc((100vw - 124px) / 8), 40px); height: clamp(24px, calc((100vw - 124px) / 8), 40px); }
   .notation__player { order: -1; }
   .sticky { position: static; }
   /* Notation: cube sits up top (order -1); one move group keeps the page short */
@@ -457,6 +465,7 @@ code, .mono { font-family: var(--mono); }
 @media (max-width: 480px) {
   /* 4 faces wide must fit: 12 cells + net gaps/padding (~72px) + content padding (32px) + editor card padding (36px) */
   .net-cell { width: clamp(16px, calc((100vw - 140px) / 12), 30px); height: clamp(16px, calc((100vw - 140px) / 12), 30px); }
+  .net--222 .net-cell { width: clamp(24px, calc((100vw - 124px) / 8), 40px); height: clamp(24px, calc((100vw - 124px) / 8), 40px); }
   .grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
   .page-title { font-size: 25px; }
   .hero h1 { font-size: 26px; }
@@ -488,3 +497,16 @@ code, .mono { font-family: var(--mono); }
     transform: none;
   }
 }
+
+/* ResponsiveTable: table on wide screens, stacked rows on phones */
+.rt-narrow { display: none; }
+@media (max-width: 640px) {
+  .rt-wide { display: none; }
+  .rt-narrow { display: flex; }
+  .rt-row { padding-bottom: var(--spacing-3, 12px); border-bottom: 1px solid var(--line); }
+  .rt-row:last-child { border-bottom: 0; padding-bottom: 0; }
+}
+
+/* Corners-first Solve page: the player panel keeps its natural height (no colour-net editor beside it) */
+.cfsolve__panel { display: flex; flex-direction: column; gap: 12px; }
+.cfsolve__panel .solve__player { max-width: 420px; }

@@ -4,7 +4,13 @@
   "mcp": {
     "shadcn": {
       "type": "local",
-      "command": ["npx", "shadcn@latest", "mcp"],
+      "command": [
+        "C:\\nvm4w\\nodejs\\node.exe",
+        "C:\\Users\\Danniel Canary\\AppData\\Roaming\\npm\\node_modules\\npm\\bin\\npx-cli.js",
+        "-y",
+        "shadcn@4.23.0",
+        "mcp"
+      ],
       "enabled": true
     }
   }

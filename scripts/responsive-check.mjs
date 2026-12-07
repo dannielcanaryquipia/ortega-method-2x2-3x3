@@ -1,15 +1,16 @@
-// Temporary responsiveness audit. Usage: node scripts/.responsive-audit.mjs [baseURL]
-import { chromium } from "playwright-core";
+// Responsiveness audit: no sideways overflow or console errors at any width.
+// Usage: npm run dev, then: npm run verify:responsive [-- baseURL]   (default http://localhost:5173)
+import { launchBrowser } from "./lib/browser.mjs";
 
-const base = process.argv[2] || "http://localhost:5179";
+const base = process.argv[2] || "http://localhost:5173";
 const routes = [
   "/", "/notation", "/ortega/first-face", "/ortega/oll", "/ortega/pbl",
-  "/cf/corners", "/cf/ud-edges", "/cf/eo", "/cf/middle",
-  "/trainer", "/timer", "/search", "/case/ortega-oll-sune", "/settings",
+  "/cf/about", "/cf/corners", "/cf/ud-edges", "/cf/eo", "/cf/middle",
+  "/solve", "/practice/plan", "/trainer", "/timer", "/search", "/case/ortega-oll-sune", "/settings",
 ];
 const widths = [320, 360, 390, 480, 768, 1024, 1280, 1440, 1920];
 
-const browser = await chromium.launch();
+const browser = await launchBrowser();
 const page = await browser.newPage();
 const errors = [];
 page.on("pageerror", (e) => errors.push("pageerror: " + e.message));
@@ -80,3 +81,4 @@ for (const width of widths) {
 }
 await browser.close();
 console.log(`\n${problems ? problems + " route/width combinations flagged" : "No overflow or console errors at any width"}`);
+process.exit(problems ? 1 : 0);

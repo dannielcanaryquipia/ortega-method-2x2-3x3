@@ -6,7 +6,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { Icon } from "@astryxdesign/core/Icon";
 import { SkipBack, CaretLeft, CaretRight, Play, Pause } from "@phosphor-icons/react";
 import { parseAlg, moveToString } from "../lib/cube.js";
-import { useCubeColors } from "../lib/cubeColors.js";
+import { useCubeColors, applyCubeMaterialColors } from "../lib/cubeColors.js";
 import Hands from "./Hands.jsx";
 
 const SPEEDS = [0.5, 1, 2, 3, 5, 10];
@@ -16,6 +16,14 @@ const MASKS = {
   OLL: "EDGES:DDDDOOOODDDD,CORNERS:DDDDOOOO,CENTERS:DDDDD-",
   PLL: "EDGES:DDDD----DDDD,CORNERS:DDDD----,CENTERS:DDDDD-",
   CORNERS: "EDGES:IIIIIIIIIIII,CORNERS:--------,CENTERS:------",
+  // Corners-first phase 2 (used with setup "z": white left, yellow right, green front).
+  // cubing.js piece order — EDGES: UF UR UB UL DF DR DB DL FR FL BR BL · CENTERS: U L F R B D.
+  // Highlight only the edge being inserted (cubing UR → shown top-left, cubing DR → top-right),
+  // dim the solved corners/white/yellow pieces, grey out the middle-slice edges.
+  CF_INSERT_LEFT: "EDGES:D-DDDDDDIIII,CORNERS:DDDDDDDD,CENTERS:------",
+  CF_INSERT_RIGHT: "EDGES:DDDDD-DDIIII,CORNERS:DDDDDDDD,CENTERS:------",
+  // Corners-first phases 3–4 (setup "z"): middle slice bright (cubing FR FL BR BL), rest dimmed.
+  CF_MIDDLE: "EDGES:DDDDDDDD----,CORNERS:DDDDDDDD,CENTERS:------",
 };
 
 const LONGITUDE = { FR: 31, FL: -31, BR: 149, BL: -149 };
@@ -82,55 +90,8 @@ export default function CubePlayer({ alg, puzzle = "3x3x3", stickering = "full",
       p.style.setProperty(`--color-${k}`, val);
       p.style.setProperty(`--${k}-color`, val);
     }
-    // cubing.js 3D: setup uses z2, so cubing internal faces map to our oriented faces as U<->D, R<->L.
-    const cubingFaceToApp = { U: "D", D: "U", F: "F", B: "B", R: "L", L: "R" };
-    // SRGB values as cubing.js renders them (regular + dim). Dim stickers must be recolored too (OLL 2L, PLL masked, etc).
-    const orig = {
-      U: { regular: [0xffffff], dim: [0xefefef] },
-      L: { regular: [0xff8800, 0xffc100], dim: [0xc1aa00] },
-      F: { regular: [0x00ff00], dim: [0x00c100] },
-      R: { regular: [0xff0000], dim: [0xaa0000] },
-      B: { regular: [0x2266ff, 0x66aaff], dim: [0x497cc1] },
-      D: { regular: [0xffff00], dim: [0xc1c100] },
-    };
-    const toHex = (s) => {
-      const m = String(s).trim();
-      if (m[0] !== "#") return null;
-      const h = m.slice(1);
-      return parseInt(h.length === 3 ? h.split("").map((x) => x + x).join("") : h, 16);
-    };
-    const dimColor = (hex) => {
-      const r = (hex >> 16) & 255, g = (hex >> 8) & 255, b = hex & 255;
-      // Darken while preserving hue; keeps dimmed stickering readable with custom colors.
-      return ((Math.round(r * 0.55) << 16) | (Math.round(g * 0.55) << 8) | Math.round(b * 0.55)) >>> 0;
-    };
-    const applyToObject = (obj) => {
-      if (!obj) return;
-      obj.traverse?.((node) => {
-        const mats = node.material ? (Array.isArray(node.material) ? node.material : [node.material]) : [];
-        for (const mat of mats) {
-          if (!mat?.color || typeof mat.color.getHex !== "function") continue;
-          const hex = mat.color.getHex();
-          let cf = mat.userData?.cubingFace;
-          let kind = mat.userData?.cubingKind;
-          if (!cf || !kind) {
-            outer: for (const [face, kinds] of Object.entries(orig)) {
-              for (const [k, vals] of Object.entries(kinds)) {
-                if (vals.includes(hex)) { cf = face; kind = k; break outer; }
-              }
-            }
-          }
-          if (!cf || !kind) continue;
-          mat.userData.cubingFace = cf;
-          mat.userData.cubingKind = kind;
-          const appFace = cubingFaceToApp[cf];
-          const base = toHex(c[appFace]);
-          if (base == null) continue;
-          const next = kind === "dim" ? dimColor(base) : base;
-          if (next !== hex) { mat.color.setHex(next); mat.needsUpdate = true; }
-        }
-      });
-    };
+    // 3D stickers: the shared helper writes the exact palette bytes (see lib/cubeColors.js).
+    const applyToObject = (obj) => applyCubeMaterialColors(obj, c);
     const tryApply3D = async () => {
       if (typeof p.experimentalCurrentThreeJSPuzzleObject !== "function") return;
       for (let i = 0; i < 8; i++) {

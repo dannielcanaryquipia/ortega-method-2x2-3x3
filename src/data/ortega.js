@@ -53,6 +53,7 @@ export const ORTEGA_STEPS = [
       { t: "Find headlights", d: "Headlights = two adjacent corners on a layer show the same side colour. A layer with no headlights is a diagonal swap." },
       { t: "Check both layers", d: "Top and bottom can each be adjacent or diagonal. That gives 5 total cases: adj-top, diag-top, adj-adj, diag-diag, adj-diag." },
       { t: "AUF finish", d: "After PBL, do a U or D turn to align the solved cube with the centres/front colour." },
+      { t: "After Ortega: CLL", d: "Once Ortega is automatic, CLL (42 algs) replaces OLL + PBL with one look. The same algorithms solve the corners phase of my 3x3 method." },
     ],
   },
 ];

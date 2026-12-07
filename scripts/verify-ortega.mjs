@@ -4,6 +4,10 @@
 import { SLOTS, applyAlg, caseFromAlg, solved } from "../src/lib/cube.js";
 import { ORTEGA_OLL, ORTEGA_PBL } from "../src/data/ortega.js";
 import { MIDDLE_CASES } from "../src/data/cornersFirst.js";
+import { INSERTS } from "../src/data/cfInserts.js";
+import { H_PATTERNS } from "../src/data/cfMiddle.js";
+import { EO_CASES } from "../src/data/cfEO.js";
+import { flippedOf } from "../src/lib/cfTrace.js";
 
 const isCorner = (i) => SLOTS[i].p.every((v) => v !== 0);
 const corners = SLOTS.map((_, i) => i).filter(isCorner);
@@ -31,7 +35,7 @@ let bad = 0;
 const ids = new Set();
 const fail = (msg) => { console.log("FAIL", msg); bad++; };
 
-for (const c of [...ORTEGA_OLL, ...ORTEGA_PBL, ...MIDDLE_CASES]) {
+for (const c of [...ORTEGA_OLL, ...ORTEGA_PBL, ...MIDDLE_CASES, ...INSERTS, ...H_PATTERNS, ...EO_CASES]) {
   if (ids.has(c.id)) fail(`duplicate id ${c.id}`);
   ids.add(c.id);
 }
@@ -58,5 +62,33 @@ for (const c of MIDDLE_CASES) {
   if (!cornersSolved(applyAlg(solved(), c.alg))) fail(`${c.name || c.id}: moves corners — breaks the net-zero rule`);
 }
 
-console.log(`${ORTEGA_OLL.length} OLL, ${ORTEGA_PBL.length} PBL, ${MIDDLE_CASES.length} middle cases checked, problems: ${bad}`);
+// Corners-first phase 2 inserts (white layer = left/x=-1, yellow = right/x=+1, held sideways):
+// the case may disturb only the target edge among corners + both side layers, and the alg
+// must put every corner and side-layer sticker back.
+const sideLayers = SLOTS.map((_, i) => i).filter((i) => isCorner(i) || SLOTS[i].p[0] !== 0);
+for (const c of INSERTS) {
+  const st = caseFromAlg(c.alg);
+  const off = sideLayers.filter((i) => st[i] !== i);
+  const tx = c.side === "left" ? -1 : 1;
+  const onlyTarget = off.length === 2 && off.every((i) => SLOTS[i].p.join() === [tx, 1, 0].join());
+  if (!onlyTarget) fail(`${c.id}: case should disturb only the ${c.side} top edge`);
+  if (!sideLayers.every((i) => applyAlg(st, c.alg)[i] === i)) fail(`${c.id}: does not finish the side layers`);
+}
+
+// Corners-first phases 3–4: the case keeps corners + both side layers solved, its middle
+// centres are lined up, and the algorithm solves the cube completely.
+const sideAndCentres = sideLayers.concat(SLOTS.map((_, i) => i).filter((i) => SLOTS[i].p.filter((v) => v !== 0).length === 1));
+const fullySolved = (l) => l.every((v, i) => v === i);
+for (const c of [...H_PATTERNS, ...EO_CASES]) {
+  const st = caseFromAlg(c.alg);
+  if (!sideAndCentres.every((i) => st[i] === i)) fail(`${c.id}: case should only scramble the middle-slice edges`);
+  if (!fullySolved(applyAlg(st, c.alg))) fail(`${c.id}: does not solve the cube`);
+}
+for (const c of H_PATTERNS) if (flippedOf(caseFromAlg(c.alg)).length) fail(`${c.id}: H pattern should have no flipped edges`);
+for (const c of EO_CASES) {
+  const f = flippedOf(caseFromAlg(c.alg));
+  if (f.join() !== [...c.flipped].join()) fail(`${c.id}: declared flipped ${c.flipped} but simulator says ${f}`);
+}
+
+console.log(`${ORTEGA_OLL.length} OLL, ${ORTEGA_PBL.length} PBL, ${MIDDLE_CASES.length} middle cases, ${INSERTS.length} inserts, ${H_PATTERNS.length} H patterns, ${EO_CASES.length} EO cases checked, problems: ${bad}`);
 process.exit(bad ? 1 : 0);

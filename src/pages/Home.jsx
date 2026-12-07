@@ -10,6 +10,7 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { ArrowRight } from "@phosphor-icons/react";
 import { SETS } from "../data/sets.js";
 import { CF_PHASES } from "../data/cornersFirst.js";
+import { METHOD_ABOUT } from "../data/method.js";
 import { useProgress } from "../lib/progress.js";
 import CaseImage from "../components/CaseImage.jsx";
 
@@ -30,7 +31,9 @@ export default function Home() {
     }),
   ];
 
-  const trackTwo = CF_PHASES.map((p) => ({
+  const trackTwo = [
+    { title: METHOD_ABOUT.title, sub: METHOD_ABOUT.sub, intro: METHOD_ABOUT.intro, path: "/cf/about", meta: "About", ex: null, view: null, total: null, learned: null },
+    ...CF_PHASES.map((p) => ({
     title: p.title,
     sub: p.sub,
     intro: p.body,
@@ -40,7 +43,8 @@ export default function Home() {
     view: null,
     total: null,
     learned: null,
-  }));
+  })),
+  ];
 
   const renderTrack = (label, steps) => (
     <VStack gap={3}>

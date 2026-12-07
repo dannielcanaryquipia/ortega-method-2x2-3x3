@@ -9,6 +9,9 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import CubePlayer from "../components/CubePlayer.jsx";
 import CaseImage from "../components/CaseImage.jsx";
+import InsertExplorer from "../components/InsertExplorer.jsx";
+import EOExplorer from "../components/EOExplorer.jsx";
+import MiddleExplorer from "../components/MiddleExplorer.jsx";
 
 export default function Lesson({ step, prev, next }) {
   if (!step) {
@@ -121,6 +124,9 @@ export default function Lesson({ step, prev, next }) {
           </GridSpan>
         </Grid>
       )}
+      {step.id === "ud-edges" && <InsertExplorer />}
+      {step.id === "eo" && <EOExplorer />}
+      {step.id === "middle" && <MiddleExplorer />}
     </VStack>
   );
 }

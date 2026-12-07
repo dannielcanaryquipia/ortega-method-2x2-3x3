@@ -1,6 +1,16 @@
 # 3x3 Corners-First Content (my method)
 
-Source of truth: `src/data/cornersFirst.js`. The method went from 5 phases to 4 by merging my two edge sub-steps.
+Source of truth: `src/data/cornersFirst.js` (phases) and `src/data/method.js` (story, history, upgrade path, tips, gear, practice plan — shown on `/cf/about` and `/practice/plan`).
+
+## Where the method came from
+
+- I don't use CFOP. I built this corners-first method from what I learned on the 2x2 with **Ortega**.
+- Original 5 phases: (1) white corners, (2) yellow corners like a 2x2, (3) my orientation algorithm for the corners + PLL, (4) white and yellow edges together, then the last yellow edge with my own insert-slot method, (5) the middle part: pattern recognition and H moves I created.
+- 3x3 average: sub-40 s, trending to 32 s. Goal: sub-30 s, then sub-25 s.
+- Method family: corners-first (Waterman, Guimond); Roux borrows the idea and its last-six-edges step is close to my middle phase.
+- Upgrade path for the corners: Ortega (12 algs) → CLL (42 algs, one look) → EG.
+- Gear: SaoCube V56 20M ball-core, dual adjustment (value version of the HaiTun Waverider V2). GAN 17 MagDrive only once I'm much faster.
+ The method went from 5 phases to 4 by merging my two edge sub-steps.
 
 | Phase | Before | Now |
 |---|---|---|

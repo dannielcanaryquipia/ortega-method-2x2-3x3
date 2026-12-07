@@ -7,7 +7,7 @@ import { Heading } from "@astryxdesign/core/Heading";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Play, Stop, ArrowCounterClockwise, Trash, Timer, Flag } from "@phosphor-icons/react";
-import { randomScrambleForEvent } from "cubing/scramble";
+import { randomScramble222 } from "../lib/solve222.js";
 import { movesToString } from "../lib/cube.js";
 
 const FACES = ["U", "D", "L", "R", "F", "B"];
@@ -23,7 +23,8 @@ function randomScramble333() {
 }
 
 async function scrambleForEvent(event) {
-  if (event === "222") return (await randomScrambleForEvent("222")).toString();
+  // random-state 2x2 scramble from the site's own table (cubing.js's scramble worker fails in production builds)
+  if (event === "222") return randomScramble222();
   return randomScramble333();
 }
 

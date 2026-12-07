@@ -13,6 +13,8 @@ export const CF_PHASES = [
       { t: "Align to centres", d: "After PBL, corners may be solved relative to each other but offset from centres. A U or D turn fixes alignment — face turns never move centres." },
       { t: "CORNERS stickering", d: "Practice with edges greyed out mentally or use the case pages: the 3D player shows corners-first context where applicable." },
       { t: "Reuse Ortega cases", d: "All 12 Ortega cases below apply directly. Tap any case to see its diagram and 3D algorithm." },
+      { t: "Plan in inspection", d: "You get 15 seconds. Plan the first face, and try to spot where your first one or two edges are." },
+      { t: "Next upgrade: CLL", d: "CLL (42 algs) solves the top corners in one look instead of OLL + PBL. Learn one group at a time, starting with Sune and Antisune. Later: EG." },
     ],
     cases: [...ORTEGA_OLL, ...ORTEGA_PBL],
   },
@@ -28,6 +30,7 @@ export const CF_PHASES = [
       { t: "Plan with lookahead", d: "While one edge inserts, spot the next. Good lookahead in this phase makes the solve flow without pauses." },
       { t: "Only U/D and slices", d: "Stick to U, D, M, E (and their inverses/doubles) for edge work. Face turns like R/F would disturb corners." },
       { t: "Check alignment", d: "After inserting edges, confirm corners are still aligned to centres. If not, a U/D adjustment may be needed." },
+      { t: "My last-edge slot method", d: "I used to insert the last yellow edge with my own insert-slot method. Open question: is it faster than a normal insert? Time 25 solves each way and keep the faster one (TODO: write it down)." },
     ],
     cases: [],
   },
@@ -50,11 +53,13 @@ export const CF_PHASES = [
       { t: "Corners stay solved", d: "Every H-move sequence must preserve all 8 corners. The verifier (npm run verify:ortega) checks this when you add cases." },
       { t: "Your cases (TODO)", d: "Add your real H-move cases to MIDDLE_CASES in src/data/cornersFirst.js. Template: { id: \"cf-mid-1\", name: \"\", group: \"\", alg: \"\", recog: \"\" }. Agents must not invent these." },
       { t: "Compare with Roux", d: "Roux’s last-six-edges solves a similar problem with M and U moves. Useful for ideas, but keep your own method’s cases as your own." },
+      { t: "Fast M-slice flicks", d: "This phase is slice-heavy. Practise M’ flicks with the ring finger of the left hand, and keep the cube stable — a ball-core cube helps." },
+      { t: "What an H move is (TODO)", d: "Write down the exact moves of my H move so it can be added to the notation page as a named trigger." },
     ],
     cases: [], // <- MIDDLE_CASES go here once written down
   },
 ];
 
-// Template for one middle-slice case. Copy, fill, and run `npm run verify:cf`.
+// Template for one middle-slice case. Copy, fill, and run `npm run verify:ortega`.
 // { id: "cf-mid-1", name: "", group: "", alg: "", recog: "" }
 export const MIDDLE_CASES = [];

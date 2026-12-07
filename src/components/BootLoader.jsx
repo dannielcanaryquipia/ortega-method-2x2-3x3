@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { TwistyPlayer } from "cubing/twisty";
-import { useCubeColors } from "../lib/cubeColors.js";
+import { useCubeColors, applyCubeMaterialColors } from "../lib/cubeColors.js";
 
 const SCRAMBLE_SETUP = "z2 F R U' R' F R U' R' F R U' R' F R U' R'";
 const SOLVE_ALG = "R U R' F' R U R' F' R U R' F' R U R' F'";
@@ -44,40 +44,7 @@ export default function BootLoader({ onDone }) {
       try {
         if (typeof p.experimentalCurrentThreeJSPuzzleObject !== "function") return;
         const obj = await p.experimentalCurrentThreeJSPuzzleObject();
-        const cubingFaceToApp = { U: "D", D: "U", F: "F", B: "B", R: "L", L: "R" };
-        const orig = {
-          U: { regular: [0xffffff], dim: [0xefefef] },
-          L: { regular: [0xff8800, 0xffc100], dim: [0xc1aa00] },
-          F: { regular: [0x00ff00], dim: [0x00c100] },
-          R: { regular: [0xff0000], dim: [0xaa0000] },
-          B: { regular: [0x2266ff, 0x66aaff], dim: [0x497cc1] },
-          D: { regular: [0xffff00], dim: [0xc1c100] },
-        };
-        const toHex = (s) => { const m = String(s).trim(); if (m[0] !== "#") return null; const h = m.slice(1); return parseInt(h.length === 3 ? h.split("").map((x) => x + x).join("") : h, 16); };
-        const dimColor = (hex) => { const r = (hex >> 16) & 255, g = (hex >> 8) & 255, b = hex & 255; return ((Math.round(r * 0.55) << 16) | (Math.round(g * 0.55) << 8) | Math.round(b * 0.55)) >>> 0; };
-        obj.traverse?.((node) => {
-          const mats = node.material ? (Array.isArray(node.material) ? node.material : [node.material]) : [];
-          for (const mat of mats) {
-            if (!mat?.color || typeof mat.color.getHex !== "function") continue;
-            const hex = mat.color.getHex();
-            let cf = mat.userData?.cubingFace;
-            let kind = mat.userData?.cubingKind;
-            if (!cf || !kind) {
-              outer: for (const [face, kinds] of Object.entries(orig)) {
-                for (const [k, vals] of Object.entries(kinds)) {
-                  if (vals.includes(hex)) { cf = face; kind = k; break outer; }
-                }
-              }
-            }
-            if (!cf || !kind) continue;
-            mat.userData.cubingFace = cf;
-            mat.userData.cubingKind = kind;
-            const base = toHex(c[cubingFaceToApp[cf]]);
-            if (base == null) continue;
-            const next = kind === "dim" ? dimColor(base) : base;
-            if (next !== hex) { mat.color.setHex(next); mat.needsUpdate = true; }
-          }
-        });
+        applyCubeMaterialColors(obj, c);
       } catch {}
     };
 

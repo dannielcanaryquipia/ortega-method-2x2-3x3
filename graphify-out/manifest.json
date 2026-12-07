@@ -1,0 +1,892 @@
+{
+  ".archify/architecture-cube-platform-20261123-142552/candidate.before-review.json": {
+    "mtime": 1795415316.6389563,
+    "ast_hash": "93d163ed012e02bf1645fff646d5c5a1",
+    "semantic_hash": ""
+  },
+  ".archify/architecture-cube-platform-20261123-142552/candidate.json": {
+    "mtime": 1795417093.6507769,
+    "ast_hash": "4ccadb4f6111a650942d826dd3dda821",
+    "semantic_hash": ""
+  },
+  ".archify/architecture-cube-platform-20261123-142552/cube-platform-architecture.browser-check.json": {
+    "mtime": 1795415299.1227045,
+    "ast_hash": "6dbc6e71f6da36de70ed4047beff94ec",
+    "semantic_hash": ""
+  },
+  ".archify/architecture-cube-platform-20261123-142552/cube-platform-architecture.delivery.json": {
+    "mtime": 1795417101.535452,
+    "ast_hash": "308275d427123bc00e29afb78536a0e7",
+    "semantic_hash": ""
+  },
+  ".archify/architecture-cube-platform-20261123-142552/cube-platform-architecture.finalize-summary.json": {
+    "mtime": 1795415300.4329245,
+    "ast_hash": "57fb3d81ff4233260f448279506afc69",
+    "semantic_hash": ""
+  },
+  ".archify/architecture-cube-platform-20261123-142552/cube-platform-architecture.finalize.json": {
+    "mtime": 1795415300.2113426,
+    "ast_hash": "10fa624ec9d148facacfc963632c3e93",
+    "semantic_hash": ""
+  },
+  ".archify/architecture-cube-platform-20261123-142552/review-2/cube-platform-architecture.browser-check.json": {
+    "mtime": 1795415333.3076177,
+    "ast_hash": "3532bf67be700f94999cb3420d8bcda2",
+    "semantic_hash": ""
+  },
+  ".archify/architecture-cube-platform-20261123-142552/review-2/cube-platform-architecture.finalize-summary.json": {
+    "mtime": 1795415335.226308,
+    "ast_hash": "5001b74f4b8d20a2784f5f927acb2f83",
+    "semantic_hash": ""
+  },
+  ".archify/architecture-cube-platform-20261123-142552/review-2/cube-platform-architecture.finalize.json": {
+    "mtime": 1795415334.8465712,
+    "ast_hash": "37bbf8b8b6273cddc2213ec9525b7534",
+    "semantic_hash": ""
+  },
+  ".archify/architecture-cube-platform-20261123-142552/review-3/cube-platform-architecture.browser-check.json": {
+    "mtime": 1795415360.5787106,
+    "ast_hash": "a7f47ad89c5de53910666fea30eeec3a",
+    "semantic_hash": ""
+  },
+  ".archify/architecture-cube-platform-20261123-142552/review-3/cube-platform-architecture.finalize-summary.json": {
+    "mtime": 1795415362.8633137,
+    "ast_hash": "695ef7f16cbcd7740ddb1de27c7f3d39",
+    "semantic_hash": ""
+  },
+  ".archify/architecture-cube-platform-20261123-142552/review-3/cube-platform-architecture.finalize.json": {
+    "mtime": 1795415362.3580234,
+    "ast_hash": "25a407cc9390ba93e412804475f128cc",
+    "semantic_hash": ""
+  },
+  ".archify/architecture-cube-platform-20261123-142552/review-4/cube-platform-architecture.browser-check.json": {
+    "mtime": 1795417108.2038846,
+    "ast_hash": "cd8276e6167ae3c2833f7f82a8bd8377",
+    "semantic_hash": ""
+  },
+  ".archify/architecture-cube-platform-20261123-142552/review-4/cube-platform-architecture.finalize-summary.json": {
+    "mtime": 1795417109.4869127,
+    "ast_hash": "972c0ce13b66e6c60c5b08c5485cc456",
+    "semantic_hash": ""
+  },
+  ".archify/architecture-cube-platform-20261123-142552/review-4/cube-platform-architecture.finalize.json": {
+    "mtime": 1795417109.225586,
+    "ast_hash": "26dd241fb920b1a1e3653ab8d14fddf6",
+    "semantic_hash": ""
+  },
+  ".oxlintrc.json": {
+    "mtime": 1795352891.6058702,
+    "ast_hash": "5e6e3cea3e89137071c142dd7835b0ef",
+    "semantic_hash": ""
+  },
+  "opencode.json": {
+    "mtime": 1795568670.719993,
+    "ast_hash": "9179e2f17c9405ae11086013892a8309",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1795580547.785185,
+    "ast_hash": "b6c1d8659302faae093da8bc890b1938",
+    "semantic_hash": ""
+  },
+  "scripts/gen-f2l.mjs": {
+    "mtime": 1795362121.0663025,
+    "ast_hash": "8766c19289957165b6c2b6d24bb78f4f",
+    "semantic_hash": ""
+  },
+  "scripts/responsive-check.mjs": {
+    "mtime": 1795580549.136224,
+    "ast_hash": "d5c21a46d2854b2d97bea0e9caa5a373",
+    "semantic_hash": ""
+  },
+  "scripts/solve-check.mjs": {
+    "mtime": 1795356342.7272968,
+    "ast_hash": "29820f31fb442faa8d84ebc2942e703c",
+    "semantic_hash": ""
+  },
+  "scripts/ui-check.mjs": {
+    "mtime": 1796614049.368503,
+    "ast_hash": "6e6511872d674665560a4d7212b25bdc",
+    "semantic_hash": ""
+  },
+  "scripts/verify-ortega.mjs": {
+    "mtime": 1795577638.5039485,
+    "ast_hash": "0569692e0acda50a25b1bfb0860314f0",
+    "semantic_hash": ""
+  },
+  "scripts/verify.mjs": {
+    "mtime": 1795359018.7669258,
+    "ast_hash": "c11f4b6235a5426b282856545c42caaa",
+    "semantic_hash": ""
+  },
+  "search.js": {
+    "mtime": 1795352891.7421715,
+    "ast_hash": "5e8168651d483ac49b9460b366d6a725",
+    "semantic_hash": ""
+  },
+  "solve.js": {
+    "mtime": 1795361376.0374496,
+    "ast_hash": "4c64b8f37685cdd90ab4b8a3062477c8",
+    "semantic_hash": ""
+  },
+  "src/App.jsx": {
+    "mtime": 1795580546.0464668,
+    "ast_hash": "cb74283049fd260770ec9856a6bc39d3",
+    "semantic_hash": ""
+  },
+  "src/astryx-themes.js": {
+    "mtime": 1795394666.9903727,
+    "ast_hash": "7050e0afb0262ccf1cb58f86da7c09c6",
+    "semantic_hash": ""
+  },
+  "src/components/BootLoader.jsx": {
+    "mtime": 1796616469.269009,
+    "ast_hash": "4108b7df69813aff9dbc31082741c472",
+    "semantic_hash": ""
+  },
+  "src/components/CaseCard.jsx": {
+    "mtime": 1795413075.5586703,
+    "ast_hash": "9a24ceac5580325faf91d7929aa9bc88",
+    "semantic_hash": ""
+  },
+  "src/components/CaseGrid.jsx": {
+    "mtime": 1795397143.993565,
+    "ast_hash": "a7e16b9ca17769e85b89d04d9771e1f6",
+    "semantic_hash": ""
+  },
+  "src/components/CaseImage.jsx": {
+    "mtime": 1795567395.9933524,
+    "ast_hash": "e5357646429bedddbcb7e7a0520533a0",
+    "semantic_hash": ""
+  },
+  "src/components/CubeColorSettings.jsx": {
+    "mtime": 1795412147.52579,
+    "ast_hash": "d3f6c02cc11245646f5c1d0476bf9511",
+    "semantic_hash": ""
+  },
+  "src/components/CubePlayer.jsx": {
+    "mtime": 1796616466.2116826,
+    "ast_hash": "576b55dc5c6a4f2a47cf28233513375d",
+    "semantic_hash": ""
+  },
+  "src/components/Hands.jsx": {
+    "mtime": 1795397872.6643035,
+    "ast_hash": "41d217b05378b99d0e318fcafcc60e61",
+    "semantic_hash": ""
+  },
+  "src/components/NetEditor.jsx": {
+    "mtime": 1795412061.8507895,
+    "ast_hash": "a93921a4d7e1fff428bc145c03020018",
+    "semantic_hash": ""
+  },
+  "src/components/RubiksLoader.jsx": {
+    "mtime": 1795413546.237294,
+    "ast_hash": "ae256a35d16ddbdb2941b6718df16a60",
+    "semantic_hash": ""
+  },
+  "src/data/colors.js": {
+    "mtime": 1795413534.3150702,
+    "ast_hash": "9d3d5e5782163162d1aa84b02fb9b323",
+    "semantic_hash": ""
+  },
+  "src/data/cornersFirst.js": {
+    "mtime": 1795576527.1609726,
+    "ast_hash": "d429ea7923ffbec8895f1b12123fbc3b",
+    "semantic_hash": ""
+  },
+  "src/data/f2l.json": {
+    "mtime": 1795362145.313345,
+    "ast_hash": "bdb9cd86af709d1dc73f742507053507",
+    "semantic_hash": ""
+  },
+  "src/data/fingers.js": {
+    "mtime": 1795361218.8947434,
+    "ast_hash": "84958a0547044a88ff3da56361458509",
+    "semantic_hash": ""
+  },
+  "src/data/ll.js": {
+    "mtime": 1795403147.8643737,
+    "ast_hash": "d85452d1a9a97315b5f86c8ac8b0c529",
+    "semantic_hash": ""
+  },
+  "src/data/notation.js": {
+    "mtime": 1795354202.88732,
+    "ast_hash": "7decd8dcbe8202d7184778cfe57f7edc",
+    "semantic_hash": ""
+  },
+  "src/data/ortega.js": {
+    "mtime": 1795574030.554733,
+    "ast_hash": "0e86d8574c74072efcf593405b274830",
+    "semantic_hash": ""
+  },
+  "src/data/sets.js": {
+    "mtime": 1795551072.8018942,
+    "ast_hash": "b7d7c45ae80796d9a273c9efae930df2",
+    "semantic_hash": ""
+  },
+  "src/lib/cube.js": {
+    "mtime": 1795354692.996846,
+    "ast_hash": "dae2b9c1e61b434355af73b96b71b42a",
+    "semantic_hash": ""
+  },
+  "src/lib/cubeColors.js": {
+    "mtime": 1796616443.5588512,
+    "ast_hash": "15e0fd03a86f0456059014e464336662",
+    "semantic_hash": ""
+  },
+  "src/lib/progress.js": {
+    "mtime": 1795352891.748408,
+    "ast_hash": "966355c09c4e2398c2bd02dccd666216",
+    "semantic_hash": ""
+  },
+  "src/lib/recognize.js": {
+    "mtime": 1795354490.2305777,
+    "ast_hash": "83c16f790e94966436941c66f2c16973",
+    "semantic_hash": ""
+  },
+  "src/lib/search.js": {
+    "mtime": 1795352891.7421715,
+    "ast_hash": "5e8168651d483ac49b9460b366d6a725",
+    "semantic_hash": ""
+  },
+  "src/lib/solve.js": {
+    "mtime": 1795361376.0374496,
+    "ast_hash": "4c64b8f37685cdd90ab4b8a3062477c8",
+    "semantic_hash": ""
+  },
+  "src/lib/stars.js": {
+    "mtime": 1795413012.9927263,
+    "ast_hash": "21f8adc397585c282bc455aa9e8e7f33",
+    "semantic_hash": ""
+  },
+  "src/lib/themeMode.js": {
+    "mtime": 1795416437.1972096,
+    "ast_hash": "7c1219f4d8c62e1436535a12fc65bc26",
+    "semantic_hash": ""
+  },
+  "src/main.jsx": {
+    "mtime": 1795414395.2254913,
+    "ast_hash": "cad3970327731110c324e6d392178202",
+    "semantic_hash": ""
+  },
+  "src/pages/AlgSet.jsx": {
+    "mtime": 1795413111.9841046,
+    "ast_hash": "5886b38134b7168f33a83d32e4fc20d3",
+    "semantic_hash": ""
+  },
+  "src/pages/CasePage.jsx": {
+    "mtime": 1795571448.258353,
+    "ast_hash": "ef87dc7673c41b8fee2b0b9f21f76c19",
+    "semantic_hash": ""
+  },
+  "src/pages/Cross.jsx": {
+    "mtime": 1795404319.3027234,
+    "ast_hash": "987df72be5cdfa7b77a901048e61d258",
+    "semantic_hash": ""
+  },
+  "src/pages/CubeTimer.jsx": {
+    "mtime": 1795580545.5379968,
+    "ast_hash": "ab94bd07a485275029604d985c02a8e3",
+    "semantic_hash": ""
+  },
+  "src/pages/Home.jsx": {
+    "mtime": 1795574029.2490466,
+    "ast_hash": "16be30033c6d413089d4d647da0f1513",
+    "semantic_hash": ""
+  },
+  "src/pages/Notation.jsx": {
+    "mtime": 1795404964.7778397,
+    "ast_hash": "05ff5810fc81ed0600a3cd4b14b07c48",
+    "semantic_hash": ""
+  },
+  "src/pages/Search.jsx": {
+    "mtime": 1795395850.540249,
+    "ast_hash": "031f64a72d6c0ea248d84a2bc595cbbd",
+    "semantic_hash": ""
+  },
+  "src/pages/Settings.jsx": {
+    "mtime": 1795570829.7573142,
+    "ast_hash": "8ba8c2bd8408268dd0341d01e7a0f85d",
+    "semantic_hash": ""
+  },
+  "src/pages/Solve.jsx": {
+    "mtime": 1795412190.795213,
+    "ast_hash": "8a4a1a4ce855d0c6e7a0c7a1ed13b46f",
+    "semantic_hash": ""
+  },
+  "src/themes/cube/cube.css.d.ts": {
+    "mtime": 1795394210.724086,
+    "ast_hash": "af1e92f2ac50d0dee95cf44eede611ed",
+    "semantic_hash": ""
+  },
+  "src/themes/cube/cube.d.ts": {
+    "mtime": 1795394210.733186,
+    "ast_hash": "5664f00a68458528581f880f8eaab060",
+    "semantic_hash": ""
+  },
+  "src/themes/cube/cube.js": {
+    "mtime": 1795410762.9545348,
+    "ast_hash": "e4bb18297d2de43bfbbd26f676f29d7a",
+    "semantic_hash": ""
+  },
+  "src/themes/cube/cube.variants.d.ts": {
+    "mtime": 1795394210.7361758,
+    "ast_hash": "1d49af10ba13ec4688fc7b2ea72b77da",
+    "semantic_hash": ""
+  },
+  "src/themes/cube/cubeTheme.doc.mjs": {
+    "mtime": 1795394210.7124422,
+    "ast_hash": "0327384b4ece1aef58b0afc3d66edbab",
+    "semantic_hash": ""
+  },
+  "src/themes/cube/cubeTheme.ts": {
+    "mtime": 1795394210.7192776,
+    "ast_hash": "80f77a56d580f7c56e68fb19692af122",
+    "semantic_hash": ""
+  },
+  "themes/cube/cube.css.d.ts": {
+    "mtime": 1795394396.216815,
+    "ast_hash": "1d4a6ae7f9c8cd3f0f647fbc52b043c7",
+    "semantic_hash": ""
+  },
+  "themes/cube/cube.d.ts": {
+    "mtime": 1795394396.219207,
+    "ast_hash": "1c69116cf907f3b986dd9429219051c5",
+    "semantic_hash": ""
+  },
+  "themes/cube/cube.history.json": {
+    "mtime": 1795394380.9943728,
+    "ast_hash": "8651e93514fc996ee2366d3bedda81cb",
+    "semantic_hash": ""
+  },
+  "themes/cube/cube.js": {
+    "mtime": 1795410788.7250578,
+    "ast_hash": "e40bf96f91b243bfd969d9be198e37aa",
+    "semantic_hash": ""
+  },
+  "themes/cube/cube.pictures.json": {
+    "mtime": 1795394308.894201,
+    "ast_hash": "1f5343031d871bf1b75bb18f286c1b55",
+    "semantic_hash": ""
+  },
+  "themes/cube/cube.settings.json": {
+    "mtime": 1795394380.9943728,
+    "ast_hash": "16742f98cc17914093a8ccaf0f86f401",
+    "semantic_hash": ""
+  },
+  "themes/cube/cube.settings.ts": {
+    "mtime": 1795394380.2834737,
+    "ast_hash": "d468bb4dbe445f1a015eb5874c22d67c",
+    "semantic_hash": ""
+  },
+  "themes/cube/cube.theme.ts": {
+    "mtime": 1795394208.9408948,
+    "ast_hash": "88091ad21074fd715c2bf398cf9fd5fd",
+    "semantic_hash": ""
+  },
+  "themes/cube/cube.variants.d.ts": {
+    "mtime": 1795394396.2200947,
+    "ast_hash": "7d4cae664389ccaa8707881b3189b525",
+    "semantic_hash": ""
+  },
+  "themes/cube/palette.config.json": {
+    "mtime": 1795394308.894201,
+    "ast_hash": "4a29d458dd91dc711fe3c4f4cb11e957",
+    "semantic_hash": ""
+  },
+  "themes/cube/tokens/cube.palette-refs.ts": {
+    "mtime": 1795394309.115466,
+    "ast_hash": "7c636719c1aff8b0f9775c48097a4927",
+    "semantic_hash": ""
+  },
+  "themes/cube/tokens/cube.palette.receipt.json": {
+    "mtime": 1795394308.948926,
+    "ast_hash": "9b242469025b9d888904d676ce24c4bb",
+    "semantic_hash": ""
+  },
+  "themes/cube/tokens/cube.palette.ts": {
+    "mtime": 1795394308.9472754,
+    "ast_hash": "abdfbd4d9c181130f9a4054a3f95bd88",
+    "semantic_hash": ""
+  },
+  "vite.config.js": {
+    "mtime": 1795352891.508818,
+    "ast_hash": "2ed677305a3117041dbb7538b4f18b75",
+    "semantic_hash": ""
+  },
+  ".archify/architecture-cube-platform-20261123-142552/cube-platform-architecture.html": {
+    "mtime": 1795417100.317348,
+    "ast_hash": "13d3bc5e8a52fc18127fb44ce13a76d1",
+    "semantic_hash": ""
+  },
+  ".cursor/commands/add-case.md": {
+    "mtime": 1795549878.6898177,
+    "ast_hash": "2bc2b04dcd1c66925f6ca2d63be0ab66",
+    "semantic_hash": ""
+  },
+  ".cursor/commands/next-ticket.md": {
+    "mtime": 1795549877.8307877,
+    "ast_hash": "9d62aabc01e7d78abddd395429c8da84",
+    "semantic_hash": ""
+  },
+  ".cursor/commands/verify-cube.md": {
+    "mtime": 1795549878.260413,
+    "ast_hash": "1450cb59460c96dc53b45f4b447c10be",
+    "semantic_hash": ""
+  },
+  ".opencode/SKILLS.md": {
+    "mtime": 1795548395.7963731,
+    "ast_hash": "cd2f63ca5450f0ba6c6e27479fd611a5",
+    "semantic_hash": ""
+  },
+  ".opencode/agent/cube-builder.md": {
+    "mtime": 1795548395.816166,
+    "ast_hash": "87fd398b08e334cb71d09a0565251b7b",
+    "semantic_hash": ""
+  },
+  ".opencode/agent/cube-content.md": {
+    "mtime": 1795548395.821192,
+    "ast_hash": "5dcbab6cfbff7b566a26a41816d7c965",
+    "semantic_hash": ""
+  },
+  ".opencode/agent/cube-qa.md": {
+    "mtime": 1795548395.8279598,
+    "ast_hash": "e4b44bfadf8c0f18b629ff468f3983c3",
+    "semantic_hash": ""
+  },
+  ".opencode/command/add-case.md": {
+    "mtime": 1795548395.8494723,
+    "ast_hash": "9c0e9aed0ab79cef19845e1f852fbf60",
+    "semantic_hash": ""
+  },
+  ".opencode/command/next-ticket.md": {
+    "mtime": 1795548395.8391376,
+    "ast_hash": "8ed7a87e25382d2c1d332cbedd5a1e95",
+    "semantic_hash": ""
+  },
+  ".opencode/command/verify-cube.md": {
+    "mtime": 1795548395.8431501,
+    "ast_hash": "aaae96662964bf2a55f77d8cd5d25443",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/corners-first-site/SKILL.md": {
+    "mtime": 1795548395.810145,
+    "ast_hash": "1875dbd897afc8dc7fba50dcfdedd71d",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1795566651.351568,
+    "ast_hash": "62e98a7a369262bc2b243d4324661dc6",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1795566651.351568,
+    "ast_hash": "abf549393800a176b575940f7d1ac8a8",
+    "semantic_hash": ""
+  },
+  "GEMINI.md": {
+    "mtime": 1795566651.351568,
+    "ast_hash": "86c3c12d47c10f4f46b84beaca0bdbfa",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795548395.6603117,
+    "ast_hash": "6a3d75d19c517939a9777dade123ba01",
+    "semantic_hash": ""
+  },
+  "claude-code-setup/agents/cube-builder.md": {
+    "mtime": 1795549879.1379006,
+    "ast_hash": "ec0d425b5ec02946bb0eea708b14dc42",
+    "semantic_hash": ""
+  },
+  "claude-code-setup/agents/cube-content.md": {
+    "mtime": 1795549879.6498923,
+    "ast_hash": "ead9a6fe383c8443fa9289bd8a5bef78",
+    "semantic_hash": ""
+  },
+  "claude-code-setup/agents/cube-qa.md": {
+    "mtime": 1795549880.5061455,
+    "ast_hash": "10818d36a27a0d260fb922458a4f9bfb",
+    "semantic_hash": ""
+  },
+  "claude-code-setup/commands/add-case.md": {
+    "mtime": 1795549881.9060392,
+    "ast_hash": "9136aaac1070151329c529d0d88ecd8b",
+    "semantic_hash": ""
+  },
+  "claude-code-setup/commands/next-ticket.md": {
+    "mtime": 1795549881.0828958,
+    "ast_hash": "9222fa5d8a62a8e697f238a90068eb9d",
+    "semantic_hash": ""
+  },
+  "claude-code-setup/commands/verify-cube.md": {
+    "mtime": 1795549881.5065408,
+    "ast_hash": "0cc3de9f203bdab88e2924aa38c63c58",
+    "semantic_hash": ""
+  },
+  "claude-code-setup/skills/corners-first-site/SKILL.md": {
+    "mtime": 1795549882.4150155,
+    "ast_hash": "1875dbd897afc8dc7fba50dcfdedd71d",
+    "semantic_hash": ""
+  },
+  "docs/00-OVERVIEW.md": {
+    "mtime": 1795548395.7885854,
+    "ast_hash": "9c2241364f1361140ae6fae14199ce49",
+    "semantic_hash": ""
+  },
+  "docs/01-SITE-MAP.md": {
+    "mtime": 1796614563.887916,
+    "ast_hash": "46fa74d14a0ac07ea9ecc091911634da",
+    "semantic_hash": ""
+  },
+  "docs/02-DATA-MODEL.md": {
+    "mtime": 1795548395.7734978,
+    "ast_hash": "ab37c66fe702064e4b45f8d32f9af27a",
+    "semantic_hash": ""
+  },
+  "docs/03-ORTEGA-CONTENT.md": {
+    "mtime": 1795548395.7795167,
+    "ast_hash": "2979dfbc32697a8590e7eaad3b31ce31",
+    "semantic_hash": ""
+  },
+  "docs/04-CORNERS-FIRST-CONTENT.md": {
+    "mtime": 1795574032.1835494,
+    "ast_hash": "d68ef95b038afe7d8314903257b8b03d",
+    "semantic_hash": ""
+  },
+  "docs/05-COMPONENT-CHANGES.md": {
+    "mtime": 1795548395.745465,
+    "ast_hash": "9e624d2b7cc086ac74d1d227e7d1687e",
+    "semantic_hash": ""
+  },
+  "docs/06-BUILD-PLAN.md": {
+    "mtime": 1795548395.7578194,
+    "ast_hash": "f490c515ee960570a9d3e4c68d17fb47",
+    "semantic_hash": ""
+  },
+  "docs/07-VERIFICATION.md": {
+    "mtime": 1795548395.7531538,
+    "ast_hash": "0386a25a028666a6d2dfd4a6ac1fbc3f",
+    "semantic_hash": ""
+  },
+  "docs/08-UI-SKILLS.md": {
+    "mtime": 1795548395.7394278,
+    "ast_hash": "0dc1a5fbd34606bbeee372e23c61d4bf",
+    "semantic_hash": ""
+  },
+  "docs/09-PRACTICE-PLAN.md": {
+    "mtime": 1795548395.7664194,
+    "ast_hash": "9386ab3237e334517dc4fcf40dcd79c1",
+    "semantic_hash": ""
+  },
+  "docs/cfop/AGENTS-cfop-original.md": {
+    "mtime": 1795394647.0564065,
+    "ast_hash": "b81d1902f2212d1f8d555d2ce5fcdf98",
+    "semantic_hash": ""
+  },
+  "docs/cfop/PROJECT-DOCUMENTATION.md": {
+    "mtime": 1795415493.4473898,
+    "ast_hash": "df974c1c5ac2080f05bb372de88e9e6d",
+    "semantic_hash": ""
+  },
+  "docs/cfop/README-cfop-original.md": {
+    "mtime": 1795386976.121628,
+    "ast_hash": "36fe056d25b3ce6c008ee8b18fe7e7e3",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1795416090.5871713,
+    "ast_hash": "fce174461549c6cd9ea2a87d9d40cce6",
+    "semantic_hash": ""
+  },
+  "themes/cube/preview.html": {
+    "mtime": 1795410789.0549762,
+    "ast_hash": "9514599837cbd0c8e32038e70e4122ba",
+    "semantic_hash": ""
+  },
+  "themes/cube/sheet-feedback.html": {
+    "mtime": 1795394376.897671,
+    "ast_hash": "ec7818ca85c0e0f7fd6f08567098b1db",
+    "semantic_hash": ""
+  },
+  "themes/cube/sheet-overlays.html": {
+    "mtime": 1795394376.9202008,
+    "ast_hash": "5c0df17d9eed63a849a7c9e4810ccd51",
+    "semantic_hash": ""
+  },
+  "themes/cube/sheet.html": {
+    "mtime": 1795394376.8823197,
+    "ast_hash": "b43095ee8124d78182ab6575a5867c3d",
+    "semantic_hash": ""
+  },
+  "public/favicon.svg": {
+    "mtime": 1795352891.8023798,
+    "ast_hash": "f06980969445a19ed2fedb540aaae15c",
+    "semantic_hash": ""
+  },
+  "src/pages/Lesson.jsx": {
+    "mtime": 1795577638.1105802,
+    "ast_hash": "19ce01d0f8573b20995f331b0867711b",
+    "semantic_hash": ""
+  },
+  "src/pages/Trainer.jsx": {
+    "mtime": 1795570424.189332,
+    "ast_hash": "cc70f7bbd0d4688c5c657146e2357493",
+    "semantic_hash": ""
+  },
+  "src/lib/trainer.js": {
+    "mtime": 1795570356.7954628,
+    "ast_hash": "c34a00f1c37a24aee6272204d0cd1a3b",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-agg.mjs": {
+    "mtime": 1796615811.6201193,
+    "ast_hash": "5c52926a26a1e0b4d51d608f9ba6202c",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-allmag.mjs": {
+    "mtime": 1796615952.7794445,
+    "ast_hash": "9e9c6ef26c065e68f4dc539bfcfa4e14",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-any.mjs": {
+    "mtime": 1796615279.416812,
+    "ast_hash": "0a048d6f6d60165330ab89f5dd613e28",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-c3d.mjs": {
+    "mtime": 1796615090.7764318,
+    "ast_hash": "6122c5c5415f120437157f6c37d004b9",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-check.mjs": {
+    "mtime": 1796616482.7404714,
+    "ast_hash": "8f802fa7f1004ac6a46ffa252a093800",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-colorcalc.mjs": {
+    "mtime": 1796616076.1110706,
+    "ast_hash": "f713cca62ec06b3e395b9675dea79214",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-colorcalc2.mjs": {
+    "mtime": 1796616125.1530497,
+    "ast_hash": "a2bd95946fcc14aafc551e6cd7a79f1c",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-faces.mjs": {
+    "mtime": 1796615850.0879629,
+    "ast_hash": "cc9f007878487118007f7d46456e61c3",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-graph.mjs": {
+    "mtime": 1796615777.572965,
+    "ast_hash": "f38c1a325ff0ec1640d7cf6b860eb2c9",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-hist.ps1": {
+    "mtime": 1796615386.8272524,
+    "ast_hash": "f879fca1ee77c8846e524e7bc13dc08d",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-local.mjs": {
+    "mtime": 1796615891.222044,
+    "ast_hash": "1527ed74b475bc16692897adc37fce9f",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-magenta.mjs": {
+    "mtime": 1796615436.2292843,
+    "ast_hash": "2601f590e972432d0cf77b5bb70dea57",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-mats.mjs": {
+    "mtime": 1796615034.6239989,
+    "ast_hash": "410b9749ec1ce945d0d2ae87cc667fd8",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-mats2.mjs": {
+    "mtime": 1796615116.2691462,
+    "ast_hash": "d89bd00070e05733e5951a512f3692d1",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-paint-probe.mjs": {
+    "mtime": 1796615592.2040832,
+    "ast_hash": "66d198aee709b59a836466bf55716474",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-pbl.mjs": {
+    "mtime": 1796615242.2923043,
+    "ast_hash": "04f12cf0e09ea90c294d47bf20871a48",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-play.mjs": {
+    "mtime": 1796615730.3541105,
+    "ast_hash": "9ba13baccba5cef244d00f283f0c1f07",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-probe.mjs": {
+    "mtime": 1796615188.75763,
+    "ast_hash": "1f2345bfb18b9b135556ec3e166e5d87",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-raw.mjs": {
+    "mtime": 1796616335.8095815,
+    "ast_hash": "f822c9c1d82253d4a7bc67ea24410021",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-raw2.mjs": {
+    "mtime": 1796616368.9317908,
+    "ast_hash": "305dbda985852369675bf04d52e9bb25",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-solved.mjs": {
+    "mtime": 1796615140.7146091,
+    "ast_hash": "e9a8af75896eea837893ad6c8493fb66",
+    "semantic_hash": ""
+  },
+  "scripts/.tmp-vert.mjs": {
+    "mtime": 1796615410.0905993,
+    "ast_hash": "5b6f19130eaba8d21c31b7b0c1370ec7",
+    "semantic_hash": ""
+  },
+  "scripts/analysis/eo-cases.mjs": {
+    "mtime": 1795577639.4363947,
+    "ast_hash": "e164918cb6ad9b5134d2e3af5744a5a1",
+    "semantic_hash": ""
+  },
+  "scripts/analysis/h-phase-cases.mjs": {
+    "mtime": 1795575885.5166278,
+    "ast_hash": "b3ebd2549d6e063651d48960abfb6218",
+    "semantic_hash": ""
+  },
+  "scripts/analysis/insert-mid-cases.mjs": {
+    "mtime": 1795576146.187678,
+    "ast_hash": "a4acab2349e61eb79ddd169d0f6ff5c5",
+    "semantic_hash": ""
+  },
+  "scripts/lib/browser.mjs": {
+    "mtime": 1795576525.381657,
+    "ast_hash": "722df3b9fcdccae077da0ce576669f4f",
+    "semantic_hash": ""
+  },
+  "scripts/verify-solver.mjs": {
+    "mtime": 1795580548.287679,
+    "ast_hash": "ef601170b3f0195a3ce352d9b35c229c",
+    "semantic_hash": ""
+  },
+  "src/components/CfExplorer.jsx": {
+    "mtime": 1795577635.7592127,
+    "ast_hash": "b605c33ebe65ac4c4287875b9919e621",
+    "semantic_hash": ""
+  },
+  "src/components/EOExplorer.jsx": {
+    "mtime": 1795577636.7703414,
+    "ast_hash": "1ff375e71af3854533562ff3372d55b8",
+    "semantic_hash": ""
+  },
+  "src/components/InsertExplorer.jsx": {
+    "mtime": 1795577637.2085147,
+    "ast_hash": "d7abadccc60bd5ed2be6833ce0bd75ac",
+    "semantic_hash": ""
+  },
+  "src/components/MiddleExplorer.jsx": {
+    "mtime": 1795577636.2844925,
+    "ast_hash": "f7b1c9491fb842da1b293bb198476dd0",
+    "semantic_hash": ""
+  },
+  "src/components/NetEditor222.jsx": {
+    "mtime": 1796613166.780111,
+    "ast_hash": "4f13fa4beb6b2efa829cc6f8ab10deff",
+    "semantic_hash": ""
+  },
+  "src/components/ResponsiveTable.jsx": {
+    "mtime": 1795574028.4178562,
+    "ast_hash": "36669f317b17e73027ba444aba78a835",
+    "semantic_hash": ""
+  },
+  "src/data/cfEO.js": {
+    "mtime": 1795577634.7696674,
+    "ast_hash": "e3216ddd11e7d8a122dd1540ddd8db2a",
+    "semantic_hash": ""
+  },
+  "src/data/cfInserts.js": {
+    "mtime": 1795577191.5302207,
+    "ast_hash": "2e15be8d44fb1e213600dd4a2ea297eb",
+    "semantic_hash": ""
+  },
+  "src/data/cfMiddle.js": {
+    "mtime": 1795577633.9330857,
+    "ast_hash": "79fd75d9733090ada5b6b688d9c260e1",
+    "semantic_hash": ""
+  },
+  "src/data/method.js": {
+    "mtime": 1795580547.3782291,
+    "ast_hash": "3d699a850a179a2ff7f611c583853f1a",
+    "semantic_hash": ""
+  },
+  "src/lib/cfSolve.js": {
+    "mtime": 1795580544.1118479,
+    "ast_hash": "52a37b7793ea03b29469418aee166f30",
+    "semantic_hash": ""
+  },
+  "src/lib/cfTrace.js": {
+    "mtime": 1795577635.2491221,
+    "ast_hash": "c2c8f5062782968937504b9773c9dbb2",
+    "semantic_hash": ""
+  },
+  "src/lib/insertTrace.js": {
+    "mtime": 1795577192.4456184,
+    "ast_hash": "69c42f1a0bf396f6f9951860abf1b721",
+    "semantic_hash": ""
+  },
+  "src/lib/paint222.js": {
+    "mtime": 1796613626.1226368,
+    "ast_hash": "0d850e300cefe5b0ce04652b56a6cdcf",
+    "semantic_hash": ""
+  },
+  "src/lib/solve222.js": {
+    "mtime": 1795580543.190377,
+    "ast_hash": "6b5ab271de624040d2bccc127eec0471",
+    "semantic_hash": ""
+  },
+  "src/lib/solver.worker.js": {
+    "mtime": 1796613177.7405877,
+    "ast_hash": "23d7a75eaadefe3fec67329da9a71e69",
+    "semantic_hash": ""
+  },
+  "src/pages/CfSolve.jsx": {
+    "mtime": 1796613788.118748,
+    "ast_hash": "78a51728262b309483f924f35a06ba29",
+    "semantic_hash": ""
+  },
+  "src/pages/MyMethod.jsx": {
+    "mtime": 1795574027.5770564,
+    "ast_hash": "d3423acd3992add94e1a83362ba766eb",
+    "semantic_hash": ""
+  },
+  "src/pages/PracticePlan.jsx": {
+    "mtime": 1795574027.9847863,
+    "ast_hash": "01fefb75a0840683c7428900d93983bb",
+    "semantic_hash": ""
+  },
+  "docs/10-H-PHASE-ANALYSIS.md": {
+    "mtime": 1795577639.9115343,
+    "ast_hash": "b621a4815a4d6365cf1649355a206a26",
+    "semantic_hash": ""
+  },
+  "docs/11-SOLVER.md": {
+    "mtime": 1795580549.626387,
+    "ast_hash": "a69ef35ed0745cfa357b264a5ae6c7ff",
+    "semantic_hash": ""
+  },
+  "2f62690e-bd6f-42dc-81d3-d8ed190d236f.mp4": {
+    "mtime": 1795575499.8832722,
+    "ast_hash": "285b19255954e9397389880e94dadf9f",
+    "semantic_hash": ""
+  },
+  "961888ef-32f4-47fc-baad-7a3e2c48cdbd.mp4": {
+    "mtime": 1795575493.2787178,
+    "ast_hash": "864cde775341fef8dfc14f2a36d2fa7a",
+    "semantic_hash": ""
+  }
+}
